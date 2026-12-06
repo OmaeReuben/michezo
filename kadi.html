@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadi Kenyan Poker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* One committed world: a kibanda card table. Bottle-green felt, shuka-red accent, matatu sign lettering. */
+:root{--felt:#0e3b2c;--felt2:#0a2c21;--ink:#10160f;--cream:#f5ecd6;--red:#d0202f;--gold:#f0b63a;--mute:#9fc2ae;
+--disp:"Bowlby One","Arial Black",Impact,sans-serif;--body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--felt2);color:var(--cream);font:500 15px/1.4 var(--body);display:flex;flex-direction:column;
+background-image:radial-gradient(circle at 12px 12px,rgba(240,182,58,.07) 2px,transparent 3px),linear-gradient(180deg,var(--felt2),var(--felt) 30%,var(--felt) 70%,var(--felt2));background-size:24px 24px,100% 100%}
+button{font:700 14px var(--body);color:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:rgba(245,236,214,.12)}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:240px 240px,0 0}}
+@keyframes glow{to{box-shadow:0 0 0 5px rgba(240,182,58,.35)}}
+@keyframes glowr{to{box-shadow:0 0 0 5px rgba(208,32,47,.45)}}
+@keyframes drop{from{transform:translateY(-46px) rotate(-10deg) scale(1.18);opacity:.2}}
+@keyframes popin{from{opacity:0;transform:scale(.7) rotate(-4deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+button{transition:transform .1s,filter .15s,background-color .2s}
+button:hover{filter:brightness(1.14)}
+button:active{transform:scale(.95)}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:3px solid var(--red);background:var(--ink)}
+.bar h1{font:400 22px/1 var(--disp);letter-spacing:.5px;color:var(--gold)}
+.bar h1 span{color:var(--cream);font-size:11px;font-family:var(--body);font-weight:700;letter-spacing:2px;text-transform:uppercase;display:block;margin-top:3px}
+.bar .sp{flex:1}
+.bar button{padding:8px 12px}
+</style>
+<header class="bar">
+  <h1>KADI<span>Kenyan poker</span></h1>
+  <div class="sp"></div>
+  <a href="index.html" style="color:var(--cream);font-weight:700;font-size:14px;padding:8px 6px">All games</a>
+  <button id="rulesBtn">Rules</button>
+  <button id="tableBtn">Table</button>
+</header>
+
+<style>
+#opps{display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+.opp{flex:1 0 auto;min-width:92px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.28);border:2px solid transparent}
+.opp.turn{border-color:var(--gold);background:rgba(240,182,58,.14)}
+.opp .n{font-weight:700;font-size:13px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+.opp .c{font-size:12px;color:var(--mute)}
+.mini{width:22px;height:31px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--red) 0 4px,#8f1420 4px 8px);border:2px solid var(--cream);flex:none}
+.tag{font:400 10px var(--disp);background:var(--red);color:#fff;padding:2px 6px;border-radius:6px;letter-spacing:.5px}
+</style>
+<section id="opps" aria-label="Other players"></section>
+
+<style>
+#felt{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:6px 16px;position:relative}
+#chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:26px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.3)}
+.chip.pen{background:var(--red);color:#fff}
+.chip.ask{background:var(--cream);color:var(--ink)}
+.chip.ask.r{color:var(--red)}
+#piles{display:flex;gap:22px;align-items:center}
+.card{width:58px;height:84px;border-radius:8px;background:var(--cream);color:var(--ink);position:relative;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.25);user-select:none;border:0;padding:0;display:block}
+.card.red{color:var(--red)}
+.card .cr{position:absolute;top:5px;left:6px;font:400 17px/1 var(--disp);text-align:center}
+.card .cr i{display:block;font:normal 13px/1.1 var(--body)}
+.card .cs{position:absolute;right:6px;bottom:2px;font-size:30px;line-height:1}
+.card .cj{position:absolute;left:0;right:0;bottom:30px;font:400 9px var(--disp);text-align:center;letter-spacing:1px}
+.card.big{width:86px;height:124px;border-radius:11px}
+.card.big .cr{font-size:25px;top:8px;left:9px}.card.big .cr i{font-size:18px}
+.card.big .cs{font-size:50px;right:8px;bottom:4px}.card.big .cj{font-size:12px;bottom:48px}
+.card.back{background:repeating-linear-gradient(45deg,var(--red) 0 7px,#8f1420 7px 14px);border:4px solid var(--cream)}
+#deck{position:relative;cursor:pointer}
+#deck b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 20px var(--disp);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+#log{font-size:13px;color:var(--mute);text-align:center;min-height:38px;max-width:36ch}
+#log b{color:var(--cream);display:block;font-weight:700}
+#over{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,44,33,.94);text-align:center;padding:16px}
+#over.on{display:flex}
+#over h2{font:400 30px/1.1 var(--disp);color:var(--gold);text-wrap:balance}
+.go{background:var(--red);color:#fff}
+.gold{background:var(--gold);color:var(--ink)}
+</style>
+<main id="felt">
+  <div id="chips"></div>
+  <div id="piles">
+    <button class="card big back" id="deck" aria-label="Pick from the deck"><b id="deckN"></b></button>
+    <div id="top"></div>
+  </div>
+  <div id="log" aria-live="polite"></div>
+  <div id="over"><h2 id="overT"></h2><p id="overS"></p><button class="go" id="again">Deal again</button></div>
+</main>
+
+<style>
+#me{background:var(--ink);border-top:3px solid var(--red);padding:8px 0 12px}
+#msg{padding:0 16px 6px;font-size:13px;min-height:24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#msg.mine{color:var(--gold);font-weight:700}
+#msg button{padding:4px 8px;font-size:12px}
+#hand{display:flex;padding:16px 16px 6px;overflow-x:auto;min-height:112px}
+#hand .card{cursor:pointer;transition:transform .12s;margin-right:-14px}
+#hand .card:last-child{margin-right:0}
+#hand.few .card{margin-right:6px}
+#hand .card.no{filter:brightness(.62)}
+#hand .card.st{transform:translateY(-14px);outline:3px solid var(--gold)}
+#hand .card .ord{position:absolute;top:-10px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font:700 12px/22px var(--body);text-align:center}
+#acts{display:flex;gap:8px;padding:4px 16px 0}
+#acts button{flex:1;padding:12px 6px}
+#kadi.on{background:var(--gold);color:var(--ink)}
+#toast{position:fixed;left:16px;right:16px;bottom:190px;margin:auto;max-width:340px;background:var(--cream);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+</style>
+<section id="me">
+  <div id="msg"></div>
+  <div id="hand" aria-label="Your cards"></div>
+  <div id="acts">
+    <button id="kadi" aria-pressed="false">Niko Kadi</button>
+    <button id="pick">Pick 1</button>
+    <button id="play" class="go">Play</button>
+  </div>
+</section>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas>
+<style>
+.opp{transition:background-color .25s,border-color .25s}
+.opp.turn{animation:glow .9s infinite alternate}
+.card.pop{animation:drop .32s cubic-bezier(.2,1.4,.4,1)}
+#hand .card{animation:rise .25s both}
+#hand .card:not(.st):not(.no):hover{transform:translateY(-7px)}
+#hand .card:active{transform:translateY(-10px) scale(1.04)}
+#play:not(:disabled){animation:glowr .8s infinite alternate}
+#kadi.on{animation:glow .8s infinite alternate}
+#msg.mine{animation:rise .3s both}
+.chip{animation:popin .3s cubic-bezier(.2,1.5,.4,1) both}
+#over.on h2{animation:popin .5s cubic-bezier(.2,1.5,.4,1) both}
+#deck:not(:disabled):hover{transform:rotate(-4deg) scale(1.04)}
+</style>
+<div id="toast" role="status"></div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.sheet{background:var(--ink);border:3px solid var(--red);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.sheet h2{font:400 20px var(--disp);color:var(--gold)}
+.sheet h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.sheet p,.sheet li{font-size:14px}
+.sheet ul{padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.sheet li b{color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.seg button.on{background:var(--gold);color:var(--ink)}
+input{font:700 15px var(--body);padding:10px 12px;border-radius:10px;border:2px solid rgba(245,236,214,.25);background:transparent;color:var(--cream);min-width:0;width:100%}
+#code{text-transform:uppercase;letter-spacing:4px}
+.codeBig{font:400 40px var(--disp);letter-spacing:8px;color:var(--gold);text-align:center}
+#seatList{list-style:none;padding:0}
+#seatList li{padding:8px 10px;background:rgba(245,236,214,.08);border-radius:8px;font-weight:700}
+.note{font-size:12.5px;color:var(--mute)}
+.suits button{font-size:30px;background:var(--cream);color:var(--ink);padding:14px 0}
+.suits button.r{color:var(--red)}
+</style>
+<div class="ov" id="suitOv"><div class="sheet"><h2>Ask for a suit</h2><div class="row suits">
+  <button data-s="S" aria-label="Spades">♠</button><button data-s="H" class="r" aria-label="Hearts">♥</button><button data-s="D" class="r" aria-label="Diamonds">♦</button><button data-s="C" aria-label="Clubs">♣</button></div></div></div>
+
+<div class="ov" id="rulesOv"><div class="sheet">
+  <h2>How to play</h2>
+  <p>Be first to drop all your cards. On your turn, play a card that matches the top card by suit or by number, or pick one from the deck.</p>
+  <ul>
+    <li><b>2 and 3</b> make the next player pick 2 or 3. <b>Joker</b> makes them pick 5.</li>
+    <li>Owed cards can be passed on with a matching 2 or 3 or any Joker, and they add up. An <b>Ace</b> blocks them.</li>
+    <li><b>Ace</b> goes on anything and asks for a suit.</li>
+    <li><b>J</b> jumps the next player. <b>K</b> is a kickback and reverses play. With two players, both give you another turn.</li>
+    <li><b>Q and 8</b> are questions. Answer in the same turn with a card of the same suit, or you pick one.</li>
+    <li>Drop several cards of the same number in one turn. Tap them in order.</li>
+    <li>Tap <b>Niko Kadi</b> on the turn before you finish. No call, no win.</li>
+    <li>You can only finish on <b>4, 5, 6, 7, 9 or 10</b>. A question plus its answer counts.</li>
+  </ul>
+  <button id="rulesX" class="go">Got it</button>
+</div></div>
+
+<div class="ov" id="tableOv"><div class="sheet">
+  <h2>Table</h2>
+  <div id="tHome">
+    <h3>Play the computer</h3>
+    <div class="row seg" id="seg" style="margin:8px 0"><button data-n="1">1 opponent</button><button data-n="2" class="on">2</button><button data-n="3">3</button></div>
+    <button id="solo" class="gold" style="width:100%">Deal solo game</button>
+    <h3 style="margin-top:16px">Play friends online</h3>
+    <div id="onlineBox" style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+      <label class="note" for="nick">Your name at the table</label>
+      <input id="nick" maxlength="14" placeholder="Your name">
+      <button id="create" class="go">Create a table</button>
+      <div class="row"><input id="code" maxlength="4" placeholder="CODE" aria-label="Table code"><button id="join">Join table</button></div>
+      <p class="note">Create a table, then send friends the invite link or the 4-letter code. Hands are stored with the table, so play with people you trust.</p>
+    </div>
+    <p class="note" id="noOnline" style="display:none;margin-top:8px"></p>
+  </div>
+  <div id="tLobby" style="display:none;flex-direction:column;gap:10px">
+    <h3>Table code</h3>
+    <div class="codeBig" id="codeBig"></div>
+    <ul id="seatList"></ul>
+    <p class="note" id="lobbyNote"></p>
+    <button id="invite" class="gold">Copy invite link</button>
+    <div class="row"><button id="addBot">Add computer</button><button id="start" class="go">Start game</button></div>
+    <button id="leave">Leave table</button>
+  </div>
+  <button id="tableX">Close</button>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ====== PASTE YOUR FIREBASE WEB CONFIG HERE (see README.md) ======
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyD4izSOC2lHO_G7u08lwLem79kR5oUx4KQ",
+  authDomain:"kadi-4e9a0.firebaseapp.com",
+  projectId:"kadi-4e9a0",
+  appId:"1:681227774674:web:9c532cbc4372b5d1751b0b"
+};
+</script>
+
+<script id="engine">
+// ---------- Rules engine: pure functions, no DOM ----------
+const SYM={S:'♠',H:'♥',D:'♦',C:'♣'},SNAME={S:'Spades',H:'Hearts',D:'Diamonds',C:'Clubs'};
+const FIN='45679T';
+const clone=o=>JSON.parse(JSON.stringify(o));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function label(c){return c[0]==='X'?'Joker':(c[0]==='T'?'10':c[0])+SYM[c[1]];}
+function newDeck(){const d=[];for(const s of 'SHDC')for(const r of 'A23456789TJQK')d.push(r+s);d.push('XR','XB');return shuffle(d);}
+function deal(base,players,turn){
+  const deck=newDeck();
+  const ps=players.map(p=>({id:p.id,name:p.name,bot:!!p.bot,hand:deck.splice(0,4),kadi:false}));
+  const i=deck.findIndex(c=>FIN.includes(c[0]));const start=deck.splice(i,1)[0];
+  const t=turn||0;
+  return Object.assign({},base,{status:'playing',players:ps,deck,pile:[start],demand:null,penalty:0,turn:t,dir:1,
+    log:['Cards dealt. '+ps[t].name+' starts.'],winner:null,rev:(base.rev||0)+1});
+}
+function topOf(S){return S.pile[S.pile.length-1];}
+function fitsFirst(S,c){
+  const top=topOf(S),r=c[0];
+  if(S.penalty>0){
+    if(r==='A'||r==='X')return true;
+    if(r==='2'||r==='3')return top[0]==='X'||r===top[0]||c[1]===top[1];
+    return false;
+  }
+  if(r==='A'||r==='X')return true;
+  if(S.demand)return c[1]===S.demand;
+  if(top[0]==='X')return true;
+  return r===top[0]||c[1]===top[1];
+}
+function chainOk(S,seq){
+  if(!seq.length||!fitsFirst(S,seq[0]))return false;
+  const pen=S.penalty>0;
+  if(pen&&seq[0][0]==='A')return seq.length===1;
+  for(let i=1;i<seq.length;i++){
+    const a=seq[i-1],c=seq[i];
+    if(c[0]===a[0])continue;
+    if(!pen&&(a[0]==='Q'||a[0]==='8')&&c[0]!=='X'&&c[1]===a[1])continue;
+    return false;
+  }
+  return true;
+}
+function check(S,seq,handSize,kadi){
+  if(!chainOk(S,seq))return{ok:false,err:'Those cards do not follow each other.'};
+  if(seq.length===handSize){
+    if(!FIN.includes(seq[seq.length-1][0]))return{ok:false,err:'You can only finish on 4, 5, 6, 7, 9 or 10.'};
+    if(!kadi)return{ok:false,err:'You did not call Niko Kadi last turn. Keep a card or pick.'};
+  }
+  return{ok:true};
+}
+function take(S,n){
+  const out=[];
+  for(let k=0;k<n;k++){
+    if(!S.deck.length){const top=S.pile.pop();S.deck=shuffle(S.pile);S.pile=[top];if(!S.deck.length)break;}
+    out.push(S.deck.pop());
+  }
+  return out;
+}
+function advance(S,steps){const n=S.players.length;S.turn=(((S.turn+S.dir*steps)%n)+n)%n;}
+function say(S,t){S.log.push(t);if(S.log.length>6)S.log.shift();}
+function applyPlay(S0,pi,seq,suit,kadi){
+  const S=clone(S0),p=S.players[pi],n=S.players.length;
+  for(const c of seq){p.hand.splice(p.hand.indexOf(c),1);S.pile.push(c);}
+  const last=seq[seq.length-1],r=last[0];
+  let cnt=0;for(let i=seq.length-1;i>=0&&seq[i][0]===r;i--)cnt++;
+  const blocking=S.penalty>0&&r==='A';
+  let note='',skip=0,again=false;
+  S.demand=null;
+  if(blocking){S.penalty=0;note=' and blocks the pick';}
+  else if(r==='2'||r==='3'||r==='X'){S.penalty+=(r==='X'?5:+r)*cnt;note='. Next player owes '+S.penalty;}
+  else if(r==='A'){S.demand=suit||'S';note=' and asks for '+SNAME[S.demand];}
+  else if(r==='J'){skip=cnt;note=n===2?' and jumps, playing again':' and jumps';}
+  else if(r==='K'){if(n===2)again=true;else if(cnt%2)S.dir*=-1;note=n===2?', kickback, playing again':', kickback';}
+  else if((r==='Q'||r==='8')&&p.hand.length){p.hand.push(...take(S,1));note=' with no answer and picks 1';}
+  say(S,p.name+' plays '+seq.map(label).join(' ')+note+'.');
+  if(kadi&&!p.kadi&&p.hand.length)say(S,p.name+': Niko kadi!');
+  p.kadi=!!kadi;
+  S.rev=(S.rev||0)+1;
+  if(!p.hand.length){S.status='over';S.winner=pi;say(S,p.name+' is out of cards and wins.');return S;}
+  if(!again)advance(S,1+skip);
+  return S;
+}
+function applyDraw(S0,pi,kadi){
+  const S=clone(S0),p=S.players[pi],n=S.penalty||1;
+  const got=take(S,n);p.hand.push(...got);S.penalty=0;
+  say(S,p.name+' picks '+got.length+'.');
+  if(kadi&&!p.kadi)say(S,p.name+': Niko kadi!');
+  p.kadi=!!kadi;S.rev=(S.rev||0)+1;advance(S,1);
+  return S;
+}
+function allSeqs(S,hand){
+  const out=[];
+  const rec=(seq,rest)=>{
+    if(out.length>300)return;
+    for(let i=0;i<rest.length;i++){
+      const ns=seq.concat(rest[i]);
+      if(chainOk(S,ns)){out.push(ns);rec(ns,rest.filter((_,j)=>j!==i));}
+    }
+  };
+  rec([],hand);return out;
+}
+function botChoose(S,pi){
+  const p=S.players[pi];
+  const seqs=allSeqs(S,p.hand).filter(q=>check(S,q,p.hand.length,p.kadi).ok);
+  if(!seqs.length)return null;
+  let best=null,bs=-1e9;
+  for(const q of seqs){
+    const r=q[q.length-1][0];
+    let s=q.length*10+Math.random()*3;
+    if(q.length===p.hand.length)s+=1000;
+    else if(r==='Q'||r==='8')s-=14;
+    if(r==='A'&&S.penalty===0)s-=7;
+    if(r==='2'||r==='3'||r==='X')s+=4;
+    if(r==='J'||r==='K')s+=2;
+    if(s>bs){bs=s;best=q;}
+  }
+  const rest=p.hand.slice();for(const c of best)rest.splice(rest.indexOf(c),1);
+  const cnt={S:0,H:0,D:0,C:0};for(const c of rest)if(c[0]!=='X')cnt[c[1]]++;
+  const suit=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  return{seq:best,suit,kadi:rest.length<=3};
+}
+function botStep(S){
+  const pi=S.turn,m=botChoose(S,pi);
+  return m?applyPlay(S,pi,m.seq,m.suit,m.kadi):applyDraw(S,pi,S.players[pi].hand.length+(S.penalty||1)<=3);
+}
+</script>
+
+<script>
+// ---------- Page ----------
+function confetti(n){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.getElementById('fx'),x=c&&c.getContext&&c.getContext('2d');if(!x)return;
+  c.width=innerWidth;c.height=innerHeight;
+  const cols=['#f0b63a','#d0202f','#f5ecd6','#3fe0c5','#ff7ab8','#4fc3f7','#b6e34a'];
+  const ps=Array.from({length:n||90},()=>({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*15,vy:-Math.random()*13-3,r:4+Math.random()*5,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6}));
+  let t=0;(function f(){x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});
+    if(++t<110)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);})();
+}
+let fxRev=-1,topKey='';
+const $=id=>document.getElementById(id);
+let S=null,mode='solo',staged=[],kadiOn=false,lastRev=-1,botT=null,soloN=2;
+let db=null,user=null,uid=null,canWrite=null,tref=null,unsubDoc=null,unsubSeats=null,writing=Promise.resolve(),pendingAce=null;
+const BOTS=['Wanjiru','Otieno','Kiprop','Achieng','Mutua'];
+
+function cardEl(c,cls,tag){
+  const e=document.createElement(tag||'div');e.className='card '+(cls||'');
+  if(c[1]==='H'||c[1]==='D'||c==='XR')e.classList.add('red');
+  const jk=c[0]==='X',s=jk?'★':SYM[c[1]],r=jk?'J':(c[0]==='T'?'10':c[0]);
+  e.innerHTML='<span class="cr">'+r+'<i>'+s+'</i></span><span class="cs">'+s+'</span>'+(jk?'<span class="cj">JOKER</span>':'');
+  e.setAttribute('aria-label',jk?'Joker':label(c));
+  return e;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
+function meIdx(){if(!S||!S.players)return -1;return mode==='solo'?0:S.players.findIndex(p=>p.id===uid);}
+function isHost(){return mode==='online'&&S&&S.host===uid;}
+function myTurn(){return S&&S.status==='playing'&&S.turn===meIdx();}
+
+function startSolo(n){
+  leaveOnline(true);mode='solo';soloN=n;
+  const ps=[{id:'me',name:'You'}];for(let i=0;i<n;i++)ps.push({id:'b'+i,name:BOTS[i],bot:true});
+  commit(deal({rev:0},ps,0));
+}
+function commit(ns){
+  S=ns;try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
+  if(mode==='online'&&tref){const body=clone(S),ref=tref;writing=writing.then(()=>ref.set(body)).catch(()=>toast('Could not save that move. Check your connection.'));}
+  onState();
+}
+function onState(){
+  if(S.rev!==lastRev){staged=[];kadiOn=false;lastRev=S.rev;}
+  render();schedule();
+}
+function schedule(){
+  clearTimeout(botT);
+  if(!S||S.status!=='playing')return;
+  const p=S.players[S.turn];
+  if(p.bot&&(mode==='solo'||isHost()))botT=setTimeout(()=>commit(botStep(S)),1200);
+}
+
+function render(){
+  const playing=S&&S.status!=='lobby'&&S.pile&&S.pile.length;
+  const me=meIdx(),opps=$('opps');opps.textContent='';
+  if(S&&S.players){
+    const n=S.players.length;
+    for(let k=1;k<=n;k++){
+      const i=((me<0?0:me)+k)%n;if(i===me)continue;
+      const p=S.players[i],d=document.createElement('div');d.className='opp'+(S.status==='playing'&&S.turn===i?' turn':'');
+      const m=document.createElement('div');m.className='mini';
+      const t=document.createElement('div');const nm=document.createElement('div');nm.className='n';nm.textContent=p.name;
+      const c=document.createElement('div');c.className='c';c.textContent=(p.hand?p.hand.length:0)+' cards';
+      t.append(nm,c);d.append(m,t);
+      if(p.kadi){const g=document.createElement('span');g.className='tag';g.textContent='KADI';d.append(g);}
+      opps.append(d);
+    }
+  }
+  const chips=$('chips');chips.textContent='';
+  const chip=(t,c)=>{const e=document.createElement('span');e.className='chip '+(c||'');e.textContent=t;chips.append(e);};
+  $('top').textContent='';$('log').textContent='';
+  if(playing){
+    if(S.players.length>2)chip(S.dir===1?'↻ Clockwise':'↺ Reversed');
+    if(S.penalty>0)chip('Pick '+S.penalty+' owed','pen');
+    if(S.demand)chip('Asked for '+SYM[S.demand]+' '+SNAME[S.demand],'ask'+(S.demand==='H'||S.demand==='D'?' r':''));
+    if(!chips.children.length)chip('Match '+(topOf(S)[0]==='X'?'anything':'suit or number'));
+    const tk=topOf(S)+S.pile.length+':'+S.rev;const tc=cardEl(topOf(S),'big');if(tk!==topKey&&staged.length===0){tc.classList.add('pop');}topKey=tk;$('top').append(tc);
+    $('deckN').textContent=S.deck.length;
+    const L=S.log,b=document.createElement('b');b.textContent=L[L.length-1]||'';$('log').append(b);
+    if(L.length>1)$('log').append(document.createTextNode(L[L.length-2]));
+  }else{$('deckN').textContent='';chip('Waiting for the game to start');}
+  const over=S&&S.status==='over';$('over').classList.toggle('on',!!over);
+  if(over){
+    if(S.winner===me&&fxRev!==S.rev){fxRev=S.rev;confetti(150);}
+    $('overT').textContent=S.winner===me?'Umeshinda! You win':S.players[S.winner].name+' wins';
+    $('overS').textContent=S.winner===me?'Clean finish.':'Better luck on the next deal.';
+    $('again').style.display=(mode==='solo'||isHost())?'':'none';
+  }
+  // my hand
+  const hand=$('hand');hand.textContent='';
+  const mine=playing&&me>=0?S.players[me].hand:[],turn=myTurn();
+  hand.classList.toggle('few',mine.length<=5);
+  const order=c=>c[0]==='X'?99:'SHDC'.indexOf(c[1])*20+'A23456789TJQK'.indexOf(c[0]);
+  mine.slice().sort((a,b)=>order(a)-order(b)).forEach(c=>{
+    const e=cardEl(c,'','button');const si=staged.indexOf(c);
+    if(si>=0){e.classList.add('st');const o=document.createElement('span');o.className='ord';o.textContent=si+1;e.append(o);}
+    else if(!turn||!chainOk(S,staged.concat(c)))e.classList.add('no');
+    e.onclick=()=>tapCard(c);hand.append(e);
+  });
+  const msg=$('msg');msg.textContent='';msg.classList.toggle('mine',turn);
+  let t='';
+  if(!playing)t='Open Table to set up a game.';
+  else if(over)t='Game over.';
+  else if(me<0)t='You are watching this table.';
+  else if(turn){
+    if(S.penalty>0)t='You owe '+S.penalty+'. Pass it on with a 2, 3 or Joker, block with an Ace, or pick.';
+    else if(!mine.some(c=>fitsFirst(S,c)))t='Nothing fits. Pick a card.';
+    else t=staged.length?'Tap more cards to add, or Play.':'Your turn. Tap cards in the order you want to drop them.';
+  }else t=S.players[S.turn].name+' is playing…';
+  msg.append(document.createTextNode(t));
+  if(playing&&!over&&isHost()&&!turn&&!S.players[S.turn].bot){
+    const b=document.createElement('button');b.textContent='Play this turn for them';b.onclick=()=>commit(botStep(S));msg.append(b);
+  }
+  if(me>=0&&playing&&S.players[me].kadi&&!turn){const g=document.createElement('span');g.className='tag';g.textContent='KADI CALLED';msg.append(g);}
+  $('play').disabled=!turn||!staged.length;
+  $('pick').disabled=!turn;$('pick').textContent='Pick '+(playing&&S.penalty>0?S.penalty:1);
+  $('kadi').disabled=!turn;$('kadi').classList.toggle('on',kadiOn);$('kadi').setAttribute('aria-pressed',kadiOn);
+  $('deck').disabled=!turn;
+  renderTable();
+}
+function tapCard(c){
+  if(!myTurn())return toast('Wait for your turn.');
+  const i=staged.indexOf(c);
+  if(i>=0)staged=staged.slice(0,i);
+  else if(chainOk(S,staged.concat(c)))staged.push(c);
+  else return toast(staged.length?'That card cannot follow '+label(staged[staged.length-1])+'.':S.penalty>0?'Only a 2, 3, Joker or Ace answers a pick.':S.demand?SNAME[S.demand]+' were asked for.':'Match the suit or the number.');
+  render();
+}
+function doPlay(){
+  if(!myTurn()||!staged.length)return;
+  const me=meIdx(),p=S.players[me],v=check(S,staged,p.hand.length,p.kadi);
+  if(!v.ok)return toast(v.err);
+  const last=staged[staged.length-1];
+  if(last[0]==='A'&&S.penalty===0){$('suitOv').classList.add('on');return;}
+  commit(applyPlay(S,me,staged,null,kadiOn));
+}
+function doPick(){if(myTurn())commit(applyDraw(S,meIdx(),kadiOn));}
+$('play').onclick=doPlay;$('pick').onclick=doPick;$('deck').onclick=doPick;
+$('kadi').onclick=()=>{kadiOn=!kadiOn;render();if(kadiOn)toast('Niko Kadi will be called with your move.');};
+document.querySelectorAll('#suitOv [data-s]').forEach(b=>b.onclick=()=>{
+  $('suitOv').classList.remove('on');if(myTurn()&&staged.length)commit(applyPlay(S,meIdx(),staged,b.dataset.s,kadiOn));});
+$('again').onclick=()=>{
+  if(mode==='solo')return commit(deal({rev:S.rev},S.players,S.winner||0));
+  if(isHost())commit(deal({code:S.code,host:S.host,rev:S.rev},S.players,S.winner||0));
+};
+
+// ---------- Overlays ----------
+const open=id=>$(id).classList.add('on'),shut=id=>$(id).classList.remove('on');
+$('rulesBtn').onclick=()=>open('rulesOv');$('rulesX').onclick=()=>shut('rulesOv');
+$('tableBtn').onclick=()=>{renderTable();open('tableOv');};$('tableX').onclick=()=>shut('tableOv');
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{soloN=+b.dataset.n;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));});
+$('solo').onclick=()=>{startSolo(soloN);shut('tableOv');};
+
+function renderTable(){
+  const on=mode==='online'&&S;
+  $('tHome').style.display=on?'none':'';$('tLobby').style.display=on?'flex':'none';
+  const able=db&&uid&&canWrite!==false;
+  $('onlineBox').style.display=able?'flex':'none';
+  $('noOnline').style.display=able?'none':'';
+  $('noOnline').textContent='Online play is not set up yet. Add the Firebase config in index.html (see README). Solo play works now.';
+  if(!on)return;
+  $('codeBig').textContent=S.code||'';
+  const ul=$('seatList');ul.textContent='';
+  (S.players||[]).forEach(p=>{const li=document.createElement('li');li.textContent=p.name+(p.id===S.host?' (host)':'')+(p.bot?' (computer)':'')+(p.id===uid?' (you)':'');ul.append(li);});
+  const lobby=S.status==='lobby',host=isHost();
+  $('addBot').style.display=$('start').style.display=lobby&&host?'':'none';
+  $('addBot').disabled=S.players.length>=6;$('start').disabled=S.players.length<2;
+  $('lobbyNote').textContent=lobby?(host?'Share the code. Start when everyone has joined (2 to 6 players).':'Waiting for the host to start.'):'Game in progress.';
+}
+let capsDone=false;
+function nick(){const v=($('nick').value||'').trim().slice(0,14)||'Player';try{localStorage.setItem('kadi-nick',v);}catch(e){}return v;}
+function enter(code){
+  leaveOnline(true);mode='online';S=null;lastRev=-1;clearTimeout(botT);
+  tref=db.doc('tables/'+code);
+  try{localStorage.setItem('kadi-table',code);}catch(e){}
+  unsubDoc=tref.onSnapshot(snap=>{
+    if(!snap.exists)return;
+    const d=snap.data();
+    if(S&&S.code===d.code&&(d.rev||0)<=(S.rev||0))return;
+    const was=S&&S.status;S=clone(d);
+    if(isHost()&&S.status==='lobby'&&!unsubSeats)watchSeats(code);
+    if(S.status==='playing'&&was==='lobby')shut('tableOv');
+    onState();
+  },()=>toast('Lost the connection to the table.'));
+}
+function watchSeats(code){
+  unsubSeats=db.collection('tables/'+code+'/seats').onSnapshot(q=>{
+    if(!S||S.status!=='lobby'||!isHost())return;
+    const add=[];
+    q.docs.forEach(d=>{const s=d.data()||{};if(typeof s.id==='string'&&!S.players.some(p=>p.id===s.id)&&!add.some(p=>p.id===s.id))add.push({id:s.id,name:String(s.name||'Player').slice(0,14),bot:false,hand:[],kadi:false});});
+    const room=6-S.players.length;
+    if(add.length&&room>0){const ns=clone(S);ns.players.push(...add.slice(0,room));ns.rev++;commit(ns);}
+  },()=>{});
+}
+function leaveOnline(quiet){
+  if(unsubDoc)unsubDoc();if(unsubSeats)unsubSeats();unsubDoc=unsubSeats=null;tref=null;
+  if(!quiet){try{localStorage.removeItem('kadi-table');}catch(e){}}
+}
+$('create').onclick=async()=>{
+  const code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+  const body={status:'lobby',code,host:uid,players:[{id:uid,name:nick(),bot:false,hand:[],kadi:false}],rev:1,log:[]};
+  try{await db.doc('tables/'+code).set(body);enter(code);}
+  catch(e){toast('Could not create the table. Check your connection and Firestore rules.');}
+};
+$('join').onclick=async()=>{
+  const code=($('code').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(code.length!==4)return toast('Enter the 4-letter table code.');
+  try{
+    const snap=await db.doc('tables/'+code).get();
+    if(!snap.exists)return toast('No table with that code.');
+    const d=snap.data(),inIt=(d.players||[]).some(p=>p.id===uid);
+    if(!inIt&&d.status!=='lobby')toast('That game has started. You can watch.');
+    else if(!inIt)await db.doc('tables/'+code+'/seats/'+uid).set({id:uid,name:nick()});
+    enter(code);
+  }catch(e){toast('Could not join. Check your connection and try again.');}
+};
+$('addBot').onclick=()=>{if(!isHost()||S.players.length>=6)return;const ns=clone(S),k=ns.players.filter(p=>p.bot).length;ns.players.push({id:'bot'+Date.now(),name:BOTS[k%BOTS.length],bot:true,hand:[],kadi:false});ns.rev++;commit(ns);};
+$('start').onclick=()=>{if(isHost()&&S.players.length>=2){commit(deal({code:S.code,host:S.host,rev:S.rev},S.players,0));shut('tableOv');}};
+$('invite').onclick=()=>{const u=location.origin+location.pathname+'?t='+S.code;navigator.clipboard.writeText(u).then(()=>toast('Invite link copied.')).catch(()=>toast('Share this code: '+S.code));};
+$('leave').onclick=()=>{leaveOnline(false);startSolo(soloN);};
+
+async function initCaps(){
+  try{
+    try{uid=localStorage.getItem('kadi-uid');}catch(e){}
+    if(!uid){uid='u'+Math.random().toString(36).slice(2,12)+Date.now().toString(36);try{localStorage.setItem('kadi-uid',uid);}catch(e){}}
+    if(FIREBASE_CONFIG.apiKey&&window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();canWrite=true;}
+  }catch(e){}
+  capsDone=true;
+  try{$('nick').value=localStorage.getItem('kadi-nick')||'';}catch(e){}
+  renderTable();
+  const inv=(new URLSearchParams(location.search).get('t')||'').toUpperCase();
+  if(/^[A-Z]{4}$/.test(inv)){$('code').value=inv;open('tableOv');}
+  let code=null;try{code=localStorage.getItem('kadi-table');}catch(e){}
+  if(db&&uid&&code&&/^[A-Z]{4}$/.test(code)){
+    try{const snap=await db.doc('tables/'+code).get();const d=snap.exists&&snap.data();
+      if(d&&d.status!=='over'&&(d.players||[]).some(p=>p.id===uid))enter(code);}catch(e){}
+  }
+}
+function start(data){
+  if(data&&data.S&&data.S.status&&data.S.players){mode='solo';S=data.S;onState();}
+  else startSolo(2);
+  initCaps();
+}
+start({});
+</script>
+</body>
+</html>

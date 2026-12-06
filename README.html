@@ -1,0 +1,59 @@
+# Michezo — Game Night (with Kadi, Kenyan Poker)
+
+A single-page Kenyan poker (Kadi) game. Solo play against the computer works out of the box. Online tables (2 to 6 players on separate phones) use Firebase Firestore as the realtime backend, so there is no server to run.
+
+## Files
+
+- `index.html` — Michezo, the home page and party games: Spin the Bottle, Truth or Dare, Never Have I Ever, Would You Rather, Most Likely To, Charades, Five Second Rule, Imposter, Dice and Coin. Pass one phone around, or open a room so every phone shows the same game.
+- `kadi.html` — Kadi (Kenyan poker): rules engine, computer players, online tables.
+
+Both files carry the same `FIREBASE_CONFIG`. Party rooms are stored as `tables/PARTY-{CODE}`, so the Firestore rules below cover them too.
+
+## 1. Set up Firebase (free Spark plan)
+
+1. Go to https://console.firebase.google.com and create a project.
+2. Build > Firestore Database > Create database (production mode, any region; `europe-west` is closest to Kenya).
+3. Firestore > Rules, paste this and publish:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tables/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+```
+
+4. Project settings > General > Your apps > Web app (`</>`), register an app, and copy the config values.
+5. In `index.html` and `kadi.html`, find `FIREBASE_CONFIG` and fill in `apiKey`, `authDomain`, `projectId`, `appId`.
+
+The Firebase web config is safe to commit; it identifies the project and is not a secret.
+
+## 2. Deploy
+
+Any static host works.
+
+- **Vercel:** push this folder to a GitHub repo, import it in Vercel, framework preset "Other", no build command.
+- **GitHub Pages:** repo Settings > Pages > deploy from the `main` branch root.
+
+## 3. Play online
+
+1. Open the site, tap **Kadi**, then **Table**, enter a name, tap **Create a table**.
+2. Tap **Copy invite link** and send it (or read out the 4-letter code).
+3. Friends open the link, tap **Join table**.
+4. The host taps **Start game**.
+
+## How it works
+
+- `tables/{CODE}` holds the full game state. The player whose turn it is writes the next state; everyone listens with `onSnapshot`.
+- `tables/{CODE}/seats/{playerId}` is written by a joining player; the host merges seats into the table.
+- Computer players in an online game run on the host's phone, so the host must keep the page open.
+- Player identity is a random id kept in `localStorage`; there is no login.
+
+## Known limits
+
+- The rules above let anyone read or write any table, and every hand is in the table document. A technical player could peek or cheat. Fine for friends; not for money games. To harden it, move the rules engine into a Cloud Function and add Firebase Auth.
+- Old tables are never deleted. Clear the `tables` collection from the console now and then, or add a TTL policy.
+- The online flow has not been tested end to end against a live Firebase project; test with two phones before sharing widely.
