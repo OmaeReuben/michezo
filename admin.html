@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Michezo CEO Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Same arcade world as the games, tuned for scanning: summary first, then queues that need a decision. */
+:root{--felt:#1b0f4a;--felt2:#0d0628;--ink:#0a0420;--cream:#f7f3ff;--red:#ff3fa4;--gold:#ffd23f;--cyan:#2ee6ff;--mute:#b9b3e6;--ok:#5fd38d;--bad:#ff6a5c;
+--disp:"Bungee","Arial Black",Impact,sans-serif;--px:"Press Start 2P","Courier New",monospace;--body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(180deg,var(--felt2),var(--felt));background-attachment:fixed;min-height:100vh;color:var(--cream);font:500 15px/1.45 var(--body)}
+button{font:700 14px var(--body);color:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 12px;background:rgba(245,236,214,.12)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4}
+.go{background:var(--red);color:#fff}.gold{background:var(--gold);color:var(--ink)}
+input,textarea{font:500 15px var(--body);padding:10px 12px;border-radius:10px;border:2px solid rgba(245,236,214,.25);background:transparent;color:var(--cream);width:100%}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:3px solid var(--cyan);background:var(--ink)}
+.bar h1{font:400 14px/1.3 var(--px);color:var(--gold);text-shadow:2px 2px 0 var(--red)}.bar h1 span{display:block;font:700 10px var(--body);letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-top:4px;text-shadow:none}
+.bar a{margin-left:auto;color:var(--cream);font-weight:700;font-size:13px}
+main{max-width:620px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.box{background:rgba(10,4,32,.72);border:2px solid rgba(46,230,255,.3);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.box h2{font:400 16px var(--disp);color:var(--gold)}
+.note{font-size:12.5px;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:rgba(10,4,32,.72);border-radius:12px;padding:10px 6px;text-align:center;border:2px solid rgba(255,63,164,.35)}
+.stats b{display:block;font:400 20px/1.1 var(--disp);color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stats span{font-size:11px;color:var(--mute)}
+.sw{display:flex;align-items:center;gap:12px}.sw button{flex:none;width:64px;height:34px;border-radius:99px;padding:0;position:relative;background:rgba(245,236,214,.2)}
+.sw button::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:var(--cream);transition:left .15s}
+.sw button.on{background:var(--ok)}.sw button.on::after{left:34px}
+.seg button.on{background:var(--gold);color:var(--ink)}
+.list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{background:rgba(0,0,0,.35);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;border-left:5px solid var(--mute)}
+.list li.ok{border-left-color:var(--ok)}.list li.blocked{border-left-color:var(--bad)}.list li.pending{border-left-color:var(--gold)}
+.uh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.uh b{font-size:16px;overflow-wrap:anywhere}
+.pill{font:700 10px var(--body);letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(245,236,214,.15)}
+.pill.ok{background:var(--ok);color:var(--ink)}.pill.blocked{background:var(--bad);color:var(--ink)}.pill.pending{background:var(--gold);color:var(--ink)}
+.live{color:var(--ok);font-weight:700}.amt{font:400 18px var(--disp);color:var(--gold)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.ov.on{display:flex}
+.sheet{background:var(--ink);border:3px solid var(--red);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.sheet h2{font:400 18px var(--disp);color:var(--gold)}
+#flowers button{font-size:30px;padding:8px 0}#flowers button.on{background:var(--gold)}
+#quick button{font-size:13px;text-align:left;flex:1 1 100%}
+#toast{position:fixed;left:16px;right:16px;bottom:24px;margin:auto;max-width:340px;background:var(--cream);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><h1>MICHEZO<span>CEO desk</span></h1><a href="index.html">Open the arcade</a></header>
+<main>
+  <section class="box" id="lock">
+    <h2 id="lockT">CEO passcode</h2>
+    <p class="note" id="lockN">Checking…</p>
+    <input id="pass" type="password" placeholder="Passcode" aria-label="Passcode" autocomplete="current-password">
+    <input id="pass2" type="password" placeholder="Repeat the passcode" aria-label="Repeat the passcode" style="display:none" autocomplete="new-password">
+    <button id="unlock" class="go" disabled>Unlock</button>
+  </section>
+
+  <div id="panel" style="display:none;flex-direction:column;gap:14px">
+    <div class="stats">
+      <div><b id="nAll">0</b><span>accounts</span></div><div><b id="nLive">0</b><span>on now</span></div><div><b id="nRooms">0</b><span>rooms open</span></div>
+      <div><b id="kProm">0</b><span>KES promised</span></div><div><b id="kRecv">0</b><span>KES received</span></div><div><b id="kShare">0</b><span>KES partner 5%</span></div>
+    </div>
+
+    <section class="box">
+      <h2>Donations</h2>
+      <div class="row seg" id="dfilter"><button data-f="promised" class="on">Promised</button><button data-f="received">Received</button></div>
+      <ul class="list" id="dons"></ul>
+      <p class="note">Check your M-Pesa messages, then tap Mark received. The player gets a thank-you with a receipt number on their screen and in their room's chat. If the room belongs to a partner, 5% is recorded as their share.</p>
+    </section>
+
+    <section class="box">
+      <h2>Partners</h2>
+      <ul class="list" id="parts"></ul>
+    </section>
+
+    <section class="box">
+      <h2>Game music</h2>
+      <ul class="list" id="tracks"></ul>
+      <input id="mTitle" maxlength="40" placeholder="Track name" aria-label="Track name">
+      <input id="mUrl" maxlength="300" placeholder="music/my-track.mp3 or https://… .mp3" aria-label="File path or link">
+      <button id="mAdd" class="gold">Add track</button>
+      <p class="note">To add your own file: create a folder called <b>music</b> in your GitHub repo, upload the MP3 there, then type <b>music/filename.mp3</b> here. A direct https link to an MP3 also works. The default track loops for every player who has music on. Only add music you own or have a licence to use publicly.</p>
+    </section>
+
+    <section class="box">
+      <h2>Who can play</h2>
+      <div class="sw"><button id="gate" aria-pressed="false" aria-label="Approval needed to play"></button><div><b id="gateT">Open to everyone</b><p class="note" id="gateN"></p></div></div>
+      <label class="note" for="host">Name shown on your gifts and receipts</label>
+      <div class="row"><input id="host" maxlength="30" placeholder="Omae Tech Solutions"><button id="hostSave" style="flex:0 0 auto">Save</button></div>
+    </section>
+
+    <section class="box">
+      <h2>Players</h2>
+      <div class="row seg" id="filter"><button data-f="all" class="on">All</button><button data-f="pending">Waiting</button><button data-f="ok">Allowed</button><button data-f="blocked">Blocked</button></div>
+      <div class="row"><button id="allowAll">Allow everyone waiting</button><button id="giftAll" class="gold">Gift everyone allowed</button></div>
+      <ul class="list" id="users"></ul>
+    </section>
+
+    <section class="box">
+      <h2>Room reports</h2>
+      <ul class="list" id="reps"></ul>
+    </section>
+    <p class="note">This passcode keeps casual visitors out of the CEO desk. It is not strong security: the Firestore rules are open, so a technical person could read or change this data. Lock it down with Firebase sign-in before real money depends on these numbers.</p>
+  </div>
+</main>
+
+<div class="ov" id="giftOv"><div class="sheet">
+  <h2 id="giftT">Send a gift</h2>
+  <div class="row" id="flowers"></div>
+  <div class="row" id="quick"></div>
+  <textarea id="gmsg" rows="3" maxlength="200" placeholder="Your message" aria-label="Your message"></textarea>
+  <div class="row"><button id="giftX">Cancel</button><button id="giftSend" class="go">Send gift</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyD4izSOC2lHO_G7u08lwLem79kR5oUx4KQ",
+  authDomain:"kadi-4e9a0.firebaseapp.com",
+  projectId:"kadi-4e9a0",
+  appId:"1:681227774674:web:9c532cbc4372b5d1751b0b"
+};
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const FLOWERS={rose:'🌹',sunflower:'🌻',tulip:'🌷',blossom:'🌸',hibiscus:'🌺',bouquet:'💐'};
+const QUICK=['Thank you for playing with us tonight.','You made the game better just by showing up.','Winner or not, you are a star.','Karibu tena. Come back and play soon.','For the best sport at the table.'];
+let db=null,settings={},users=[],dons=[],reps=[],rooms=0,filter='all',dfilter='promised',giftTo=null,flower='rose';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in (attrs||{})){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e[k]=v;else e.setAttribute(k,v);}
+  for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('michezo:'+t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+const ago=t=>{const s=(Date.now()-t)/1000;if(s<150)return null;if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago';};
+const kes=n=>Math.round(n).toLocaleString('en-KE');
+const setRef=()=>db.doc('tables/_settings'),userRef=id=>db.doc('tables/_accounts/list/'+id),donRef=id=>db.doc('tables/_donations/list/'+id);
+const hostName=()=>(settings.host||'Omae Tech Solutions').slice(0,30);
+const fail=()=>toast('Could not save. Check your connection.');
+
+// ---------- Passcode ----------
+async function boot(){
+  try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();}catch(e){$('lockN').textContent='Could not start Firebase. Check the config in this file.';return;}
+  let s;try{s=await setRef().get();}catch(e){$('lockN').textContent='Could not reach Firebase. Check your connection and the Firestore rules.';return;}
+  settings=s.exists?s.data():{};
+  const fresh=!settings.adminHash;
+  $('lockT').textContent=fresh?'Create your CEO passcode':'CEO passcode';
+  $('lockN').textContent=fresh?'First visit. Choose a passcode only you know; you will need it every time.':'Enter your passcode to open the CEO desk.';
+  $('pass2').style.display=fresh?'':'none';$('unlock').textContent=fresh?'Save passcode':'Unlock';$('unlock').disabled=false;
+  $('unlock').onclick=async()=>{
+    const p=$('pass').value;if(p.length<4)return toast('Use at least 4 characters.');
+    const hash=await sha(p);
+    if(fresh){if(p!==$('pass2').value)return toast('The two passcodes do not match.');
+      try{await setRef().set(Object.assign({gate:false},settings,{adminHash:hash}));}catch(e){return toast('Could not save. Check the Firestore rules.');}
+    }else if(hash!==settings.adminHash)return toast('Wrong passcode.');
+    try{localStorage.setItem('michezo-admin','1');}catch(e){}
+    openDesk();
+  };
+  $('pass').onkeydown=$('pass2').onkeydown=e=>{if(e.key==='Enter')$('unlock').onclick();};
+}
+function openDesk(){
+  $('lock').style.display='none';$('panel').style.display='flex';
+  const lost=()=>toast('Lost the connection.');
+  setRef().onSnapshot(s=>{settings=s.exists?s.data():{};paintSettings();},lost);
+  db.collection('tables/_accounts/list').orderBy('last','desc').limit(500).onSnapshot(q=>{users=q.docs.map(d=>Object.assign({id:d.id},d.data()));paintAll();},lost);
+  db.collection('tables/_donations/list').orderBy('t','desc').limit(500).onSnapshot(q=>{dons=q.docs.map(d=>Object.assign({id:d.id},d.data()));paintAll();},lost);
+  db.collection('tables/_reports/list').orderBy('t','desc').limit(50).onSnapshot(q=>{reps=q.docs.map(d=>Object.assign({id:d.id},d.data()));paintReps();},()=>{});
+  const countRooms=()=>db.collection('tables').where('kind','==','party').get().then(q=>{rooms=q.docs.filter(d=>Date.now()-((d.data().at)||0)<2*3600e3).length;paintStats();}).catch(()=>{});
+  countRooms();setInterval(()=>{countRooms();paintAll();},60000);
+}
+function paintAll(){paintStats();paintDons();paintParts();paintUsers();}
+
+// ---------- Summary ----------
+function paintStats(){
+  const live=u=>Date.now()-(u.last||0)<150000,sum=(a,f)=>a.reduce((x,d)=>x+(f(d)||0),0);
+  $('nAll').textContent=users.length;$('nLive').textContent=users.filter(live).length;$('nRooms').textContent=rooms;
+  $('kProm').textContent=kes(sum(dons.filter(d=>d.status!=='received'),d=>d.amount));
+  $('kRecv').textContent=kes(sum(dons.filter(d=>d.status==='received'),d=>d.amount));
+  $('kShare').textContent=kes(sum(dons.filter(d=>d.status==='received'),d=>d.share));
+}
+
+// ---------- Settings ----------
+function paintSettings(){
+  const on=!!settings.gate;$('gate').classList.toggle('on',on);$('gate').setAttribute('aria-pressed',on);
+  $('gateT').textContent=on?'Approval needed':'Open to everyone';
+  $('gateN').textContent=on?'New accounts wait on a holding screen until you allow them below.':'Anyone can create an account and play. Blocked accounts stay locked out either way.';
+  if(document.activeElement!==$('host'))$('host').value=settings.host||'';
+  const m=settings.music||{},tr=m.tracks||[],cur=typeof m.cur==='number'?m.cur:-1,save=(tracks,c)=>setRef().update({music:{tracks,cur:c}}).catch(fail);
+  $('tracks').replaceChildren(h('li',{class:cur<0?'ok':''},h('div',{class:'uh'},h('b',null,'Built-in arcade tune'),cur<0&&h('span',{class:'pill ok'},'Default')),cur>=0&&h('div',{class:'row'},h('button',{class:'gold',onclick:()=>save(tr,-1)},'Make default'))),
+    ...tr.map((t,i)=>{const au=document.createElement('audio');au.controls=true;au.preload='none';au.src=t.url;au.style.width='100%';
+      return h('li',{class:cur===i?'ok':''},h('div',{class:'uh'},h('b',null,t.title),cur===i&&h('span',{class:'pill ok'},'Default')),h('span',{class:'note'},t.url),au,
+        h('div',{class:'row'},cur!==i&&h('button',{class:'gold',onclick:()=>save(tr,i)},'Make default'),h('button',{onclick:()=>save(tr.filter((_,k)=>k!==i),cur===i?-1:cur>i?cur-1:cur)},'Remove')));}));
+}
+$('mAdd').onclick=()=>{
+  const title=$('mTitle').value.trim().slice(0,40),url=$('mUrl').value.trim();
+  if(!title)return toast('Give the track a name.');
+  if(!/^(https:\/\/|music\/)[^\s"'<>]+$/.test(url))return toast('Use music/filename.mp3 or a full https link.');
+  const m=settings.music||{},tracks=(m.tracks||[]).concat([{title,url}]);
+  setRef().update({music:{tracks,cur:tracks.length-1}}).then(()=>{toast('Added and set as default.');$('mTitle').value=$('mUrl').value='';}).catch(fail);
+};
+$('gate').onclick=()=>setRef().update({gate:!settings.gate}).catch(fail);
+$('hostSave').onclick=()=>setRef().update({host:$('host').value.trim().slice(0,30)}).then(()=>toast('Saved.')).catch(fail);
+
+// ---------- Donations ----------
+async function markReceived(d){
+  const share=d.partner?Math.round(d.amount*5)/100:0,receipt='MZ-'+String(Date.now()).slice(-8),now=Date.now();
+  const msg='Asante sana! We received your donation of KES '+kes(d.amount)+'. Receipt '+receipt+'. You are the reason Michezo stays free.';
+  try{
+    await donRef(d.id).update({status:'received',receivedAt:now,share,receipt});
+    await userRef(d.user).update({gift:{flower:'bouquet',msg,from:hostName(),t:now}}).catch(()=>{});
+    if(d.room)await db.collection('tables/PARTY-'+d.room+'/chat').add({n:'Michezo',m:'Thank you '+d.user+' for donating KES '+kes(d.amount)+'. Receipt '+receipt+'. Asante sana!',t:now}).catch(()=>{});
+    toast('Marked received. Receipt '+receipt+' sent.');
+  }catch(e){fail();}
+}
+function paintDons(){
+  const list=dons.filter(d=>(d.status==='received')===(dfilter==='received'));
+  $('dons').replaceChildren(...(list.length?list.map(d=>h('li',{class:d.status==='received'?'ok':'pending'},
+    h('div',{class:'uh'},h('span',{class:'amt'},'KES '+kes(d.amount||0)),h('b',null,d.user||'?'),h('span',{class:'note'},new Date(d.t).toLocaleString())),
+    h('span',{class:'note'},(d.room?'Room '+d.room:'No room')+(d.partner?' · Partner '+d.partner+(d.status==='received'?' · share KES '+kes(d.share||0):' · share will be KES '+kes(d.amount*.05)):'')+(d.receipt?' · '+d.receipt:'')),
+    d.status!=='received'&&h('div',{class:'row'},h('button',{class:'gold',onclick:()=>markReceived(d)},'Mark received'),h('button',{onclick:()=>donRef(d.id).delete().catch(fail)},'Never arrived, remove'))
+  )):[h('li',null,h('span',{class:'note'},dfilter==='received'?'No donations received yet.':'No promises waiting.'))]));
+}
+document.querySelectorAll('#dfilter button').forEach(b=>b.onclick=()=>{dfilter=b.dataset.f;document.querySelectorAll('#dfilter button').forEach(x=>x.classList.toggle('on',x===b));paintDons();});
+
+// ---------- Partners ----------
+function paintParts(){
+  const ps=users.filter(u=>u.partner&&u.partner.status&&u.partner.status!=='none').sort((a,b)=>(a.partner.status==='pending'?0:1)-(b.partner.status==='pending'?0:1));
+  const setP=(u,st)=>()=>userRef(u.id).update({'partner.status':st}).catch(fail);
+  $('parts').replaceChildren(...(ps.length?ps.map(u=>{
+    const st=u.partner.status,mine=dons.filter(d=>d.partner===u.id&&d.status==='received'),got=mine.reduce((a,d)=>a+(d.amount||0),0),share=mine.reduce((a,d)=>a+(d.share||0),0);
+    return h('li',{class:st==='ok'?'ok':st==='rejected'?'blocked':'pending'},
+      h('div',{class:'uh'},h('b',null,u.partner.org||u.id),h('span',{class:'pill '+(st==='ok'?'ok':st==='rejected'?'blocked':'pending')},st==='ok'?'Partner':st==='rejected'?'Rejected':'Applied'),h('span',{class:'note'},'@'+u.id)),
+      h('span',{class:'note'},(u.partner.about||'')+(u.partner.phone?' · '+u.partner.phone:'')),
+      st==='ok'&&h('span',{class:'note'},'Donations in their rooms: KES '+kes(got)+' · their 5% share: KES '+kes(share)),
+      h('div',{class:'row'},st!=='ok'&&h('button',{class:'gold',onclick:setP(u,'ok')},'Approve'),st!=='rejected'&&h('button',{onclick:setP(u,'rejected')},st==='ok'?'Remove partner':'Reject')));
+  }):[h('li',null,h('span',{class:'note'},'No partner applications yet. Players apply from the Events tab.'))]));
+}
+
+// ---------- Players ----------
+function paintUsers(){
+  const list=users.filter(u=>filter==='all'||(u.status||'pending')===filter);
+  $('users').replaceChildren(...(list.length?list.map(u=>{
+    const st=u.status==='ok'?'ok':u.status==='blocked'?'blocked':'pending',a=ago(u.last||0);
+    const set=v=>()=>userRef(u.id).update({status:v}).catch(fail);
+    const gifted=u.gift&&u.gift.t?(u.thanked===u.gift.t?'Last message opened':'Last message not opened yet'):null;
+    return h('li',{class:st},
+      h('div',{class:'uh'},h('b',null,u.id),h('span',{class:'pill '+st},st==='ok'?'Allowed':st==='blocked'?'Blocked':'New'),a?h('span',{class:'note'},'Seen '+a):h('span',{class:'live'},'On now')),
+      h('span',{class:'note'},(u.xp||0)+' points'+(u.clan?' · clan '+u.clan:'')+(gifted?' · '+gifted:'')),
+      h('div',{class:'row'},st!=='ok'&&h('button',{class:'gold',onclick:set('ok')},'Allow'),st!=='blocked'&&h('button',{onclick:set('blocked')},'Block'),
+        h('button',{class:'go',onclick:()=>openGift(u)},'Gift'),h('button',{onclick:()=>userRef(u.id).delete().catch(fail)},'Delete')));
+  }):[h('li',null,h('span',{class:'note'},users.length?'Nobody in this group.':'No accounts yet. Players appear here when they sign up.'))]));
+}
+document.querySelectorAll('#filter button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('#filter button').forEach(x=>x.classList.toggle('on',x===b));paintUsers();});
+$('allowAll').onclick=()=>{const w=users.filter(u=>(u.status||'pending')==='pending');if(!w.length)return toast('Nobody is waiting.');
+  Promise.all(w.map(u=>userRef(u.id).update({status:'ok'}))).then(()=>toast('Allowed '+w.length+'.')).catch(fail);};
+function paintReps(){$('reps').replaceChildren(...(reps.length?reps.map(r=>h('li',null,h('div',{class:'uh'},h('b',null,'Room '+r.room),h('span',{class:'note'},'reported by '+r.by+' · '+new Date(r.t).toLocaleString())),
+  h('div',{class:'row'},h('button',{onclick:()=>db.doc('tables/_reports/list/'+r.id).delete().catch(fail)},'Dismiss'),h('button',{class:'go',onclick:()=>db.doc('tables/PARTY-'+r.room).delete().then(()=>db.doc('tables/_reports/list/'+r.id).delete()).then(()=>toast('Room closed.')).catch(fail)},'Close the room')))):[h('li',null,h('span',{class:'note'},'No reports.'))]));}
+
+// ---------- Gifts ----------
+Object.keys(FLOWERS).forEach(k=>$('flowers').append(h('button',{'data-k':k,'aria-label':k,onclick:()=>{flower=k;paintFlowers();}},FLOWERS[k])));
+QUICK.forEach(q=>$('quick').append(h('button',{onclick:()=>{$('gmsg').value=q;}},q)));
+function paintFlowers(){document.querySelectorAll('#flowers button').forEach(b=>b.classList.toggle('on',b.dataset.k===flower));}
+function openGift(u){giftTo=u;$('giftT').textContent=u?'Gift for '+u.id:'Gift for everyone allowed';paintFlowers();$('giftOv').classList.add('on');}
+$('giftAll').onclick=()=>openGift(null);
+$('giftX').onclick=()=>$('giftOv').classList.remove('on');
+$('giftSend').onclick=()=>{
+  const msg=$('gmsg').value.trim().slice(0,200);if(!msg)return toast('Write a short message first.');
+  const to=giftTo?[giftTo]:users.filter(u=>u.status==='ok');if(!to.length)return toast('Nobody is allowed yet.');
+  const gift={flower,msg,from:hostName(),t:Date.now()};
+  Promise.all(to.map(u=>userRef(u.id).update({gift}))).then(()=>{toast('Gift sent to '+to.length+'.');$('giftOv').classList.remove('on');$('gmsg').value='';}).catch(()=>toast('Could not send.'));
+};
+boot();
+</script>
+</body>
+</html>

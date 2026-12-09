@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michezo Game Night</title>
+<title>Michezo Arcade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Same world as the Kadi table: bottle-green felt, shuka red, matatu sign lettering. */
-:root{--felt:#0e3b2c;--felt2:#0a2c21;--ink:#10160f;--cream:#f5ecd6;--red:#d0202f;--gold:#f0b63a;--mute:#9fc2ae;
+/* Same world as the Kadi table: royal purple felt, violet, matatu sign lettering. */
+:root{--felt:#2b1458;--felt2:#1a0b3a;--ink:#120826;--cream:#f5ecd6;--red:#8b3dff;--suit:#d0202f;--gold:#f0b63a;--mute:#c9b8ef;
 --disp:"Bowlby One","Arial Black",Impact,sans-serif;--body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html,body{min-height:100%}
@@ -30,7 +30,7 @@ main{max-width:520px;margin:0 auto;padding:16px;display:flex;flex-direction:colu
 .tile b{font:400 19px/1.15 var(--disp);display:block;color:var(--gold);letter-spacing:.3px}
 .tile span{font:500 13.5px var(--body);color:var(--cream);display:block;margin-top:3px}
 .tile small{font:700 11px var(--body);letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);display:block;margin-top:6px}
-.tile.kadi{background:var(--red);border-left-color:var(--cream)}.tile.kadi b{color:#fff}.tile.kadi small{color:#ffd9dc}
+.tile.kadi{background:var(--red);border-left-color:var(--cream)}.tile.kadi b{color:#fff}.tile.kadi small{color:#e6d9ff}
 .lead{font-size:13.5px;color:var(--mute)}
 
 #gameHead{display:flex;align-items:center;gap:10px}
@@ -101,32 +101,86 @@ button:active,.tile:active{transform:scale(.95)}
 .cardp.secret{border-color:var(--acc,var(--gold));color:var(--acc,var(--gold))}
 .who{animation:rise .3s both}
 .timer{color:var(--acc,var(--gold))}
-.timer.hot{color:var(--red);animation:pulse .45s infinite alternate}
+.timer.hot{color:#ff5a4d;animation:pulse .45s infinite alternate}
 .dice{animation:shake .5s}
 .coin{animation:flip .7s cubic-bezier(.2,.8,.3,1)}
 #ring{border-color:var(--acc,var(--gold));box-shadow:0 0 0 8px rgba(0,0,0,.18),inset 0 0 40px rgba(0,0,0,.3)}
 #ring .nm.hit{background:var(--acc,var(--gold));color:var(--ink);border-color:var(--cream)}
 .who.late,.row.late,#ring .nm.late{animation:late .4s 3.2s both}
 .scores li{animation:rise .3s both}
+.lvw{display:flex;flex-direction:column;gap:8px}.far{font-size:13px;padding:9px 8px}
 .lv button{padding:8px 4px;font-size:13px;flex:1 1 0}
 .lv button small{display:block;font:700 10px var(--body);letter-spacing:1px;opacity:.75;margin-top:2px}
+#wheelWrap{position:relative;width:min(84vw,330px);margin:6px auto;padding-top:14px}
+#wheel{--r:calc(min(84vw,330px)*.34);position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:5px solid var(--cream);box-shadow:0 0 0 6px rgba(0,0,0,.25),0 12px 26px rgba(0,0,0,.35);transition:transform 3.2s cubic-bezier(.15,.75,.2,1)}
+#wheel span{position:absolute;left:50%;top:50%;width:96px;margin:-9px 0 0 -48px;text-align:center;font:700 12px/18px var(--body);color:var(--ink)}
+#wheel::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--ink);border:4px solid var(--cream)}
+#pin{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-style:normal;font-size:26px;color:var(--cream);z-index:2;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.cardp.late{animation:late .4s 3.2s both}
+.bar{position:static}
+.nav{display:flex;gap:6px;padding:8px 16px;background:var(--ink);position:sticky;top:0;z-index:5;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.nav button{flex:1;padding:9px 2px;font-size:13px;white-space:nowrap}
+#slist li{gap:8px;align-items:center}#slist li span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis}
+#slist li b{font:400 20px var(--disp);color:var(--gold);min-width:34px;text-align:right}
+#slist li button{padding:5px 11px}
+#slist li.top{background:var(--gold);color:var(--ink)}#slist li.top b{color:var(--ink)}
+#clog{flex:1;min-height:150px;max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+.msg{align-self:flex-start;max-width:85%;background:rgba(245,236,214,.1);border-radius:12px;padding:6px 10px;font-size:14px;overflow-wrap:anywhere}
+.msg b{display:block;font-size:11px;color:var(--gold);letter-spacing:.5px}
+.msg.me{align-self:flex-end;background:var(--red);color:#fff}.msg.me b{color:#e6d9ff}
+#cquick button{padding:8px 4px;font-size:14px}
+#chatBtn.new{background:var(--gold);color:var(--ink)}
+.sec{font:700 12px var(--body);letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.bd8{display:grid;grid-template-columns:repeat(8,1fr);width:min(92vw,400px);margin:0 auto;border:4px solid var(--ink);border-radius:8px;overflow:hidden}
+.cq{aspect-ratio:1;border-radius:0;padding:0;background:#eadfc8;display:flex;align-items:center;justify-content:center;transition:none}.cq:active{transform:none}
+.cq.dk{background:#5b4686}.cq.can{box-shadow:inset 0 0 0 2px rgba(240,182,58,.55)}.cq.sel{background:var(--gold)}.cq.tg{box-shadow:inset 0 0 0 5px var(--gold)}
+.pc{width:76%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 15px/1 var(--disp);box-shadow:0 3px 0 rgba(0,0,0,.45);pointer-events:none}
+.pc.a{background:#ff5a4d;color:#fff}.pc.b{background:#fdf6e3;color:#15101f}.pc.k{background:#15101f}
+.bd8.rv .cq{background:#2f8f5b;border:1px solid rgba(0,0,0,.28)}.bd8.rv .cq.tg{box-shadow:none;background-image:radial-gradient(circle,rgba(245,236,214,.55) 0 16%,transparent 18%)}
+#gmk{display:grid;grid-template-columns:repeat(11,1fr);width:min(94vw,400px);margin:0 auto;background:#d9b36c;border:4px solid var(--ink);border-radius:8px;overflow:hidden}
+.gq{aspect-ratio:1;border-radius:0;padding:0;background:transparent;border:1px solid rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;transition:none}.gq:active{transform:none}.gq.hl{background:var(--red)}
+#dots{display:grid;grid-template-columns:repeat(4,20px 1fr) 20px;width:min(86vw,330px);margin:0 auto}
+.dot{background:var(--cream);border-radius:50%;aspect-ratio:1}
+.ln{padding:0;border-radius:5px;background:rgba(245,236,214,.14);min-height:20px;transition:none}.ln.o1{background:#ff5a4d}.ln.o2{background:#4fc3f7}
+.bx{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:400 20px var(--disp)}.bx.o1{background:rgba(255,90,77,.35)}.bx.o2{background:rgba(79,195,247,.35)}
+#mnc{display:grid;grid-template-columns:1.1fr repeat(6,1fr) 1.1fr;gap:6px;width:min(96vw,430px);margin:0 auto;padding:10px;background:#7a4a24;border-radius:18px}
+.pit{aspect-ratio:1;border-radius:50%;padding:0;background:rgba(0,0,0,.38);font:400 18px var(--disp);color:var(--cream)}.pit:disabled{opacity:.75}.pit.live{background:var(--gold);color:var(--ink)}
+.sto{grid-row:1/3;border-radius:16px;background:rgba(0,0,0,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 22px var(--disp)}
+.sto small{font:700 9px var(--body);letter-spacing:1px;text-transform:uppercase;color:var(--mute)}.sto.top{grid-column:1}.sto.bot{grid-column:8;grid-row:1/3}
+#c4{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:min(92vw,380px);margin:0 auto;padding:8px;background:#2c3e94;border-radius:14px}
+.c4c{aspect-ratio:1;border-radius:50%;padding:0;background:var(--ink)}.c4c.p1{background:#ff5a4d}.c4c.p2{background:#ffd23f}.c4c.hl{box-shadow:0 0 0 4px #fff}
+#ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(80vw,300px);margin:0 auto}
+.tc{aspect-ratio:1;padding:0;font:400 54px/1 var(--disp);background:rgba(0,0,0,.35)}.tc.X{color:#4fc3f7}.tc.O{color:var(--gold)}.tc.hl{background:var(--cream)}
+#mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(88vw,340px);margin:0 auto}
+.mc{aspect-ratio:3/4;padding:0;font-size:34px;background:repeating-linear-gradient(45deg,var(--red) 0 7px,#5a1fb3 7px 14px);border:3px solid var(--cream)}
+.mc.up{background:var(--cream);animation:pop .25s}.mc.ok{opacity:.55}
+#g48{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(88vw,340px);margin:0 auto;padding:8px;background:rgba(0,0,0,.4);border-radius:12px;touch-action:none}
+.t48{aspect-ratio:1;border-radius:8px;background:rgba(245,236,214,.08);color:var(--ink);font:400 28px/1 var(--disp);display:flex;align-items:center;justify-content:center}
+#sld{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(88vw,340px);margin:0 auto}
+.st{aspect-ratio:1;padding:0;font:400 26px/1 var(--disp);background:var(--cream);color:var(--ink)}.st.ok{background:var(--acc,var(--gold))}.st.gap{background:transparent}
+.scr{display:block;font:400 30px/1.2 var(--disp);letter-spacing:6px;overflow-wrap:anywhere}
 #plist .gb{width:34px;padding:6px 0;text-align:center}
 #plist .gb.on,#pairRow button.on{background:var(--gold);color:var(--ink)}
 </style>
+<link rel="stylesheet" href="platform.css">
 </head>
 <body>
 <header class="bar">
-  <h1>MICHEZO<span>Game night</span></h1>
-  <div class="sp"></div>
-  <button id="playersBtn">Players</button>
-  <button id="roomBtn">Room</button>
+  <h1>MICHEZO<span>Arcade</span></h1>
+  <div class="sp" style="flex:1"></div>
+  <button id="sndBtn" class="ib">♪ ON</button>
+  <button id="meBtn" aria-label="Me"></button>
 </header>
+<nav class="nav" aria-label="Game night tools">
+  <button id="playersBtn">Players</button>
+  <button id="scoresBtn">Scores</button>
+  <button id="chatBtn">Chat</button>
+  <button id="roomBtn">Room</button>
+</nav>
 
 <main>
   <section id="home" style="display:flex;flex-direction:column;gap:12px">
-    <p class="lead">Add your players, pick a game, pass one phone around. Or open a room so every phone shows the same game.</p>
-    <a class="tile kadi" href="kadi.html"><i class="ic">♠</i><div><b>Kadi</b><span>Kenyan poker. Play the computer or open an online table.</span><small>1 to 6 players</small></div></a>
-    <div id="tiles" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div id="dash"></div>
   </section>
   <section id="game" style="display:none;flex-direction:column;gap:14px">
     <div id="gameHead"><button id="back">All games</button><h2 id="gTitle"></h2></div>
@@ -143,6 +197,23 @@ button:active,.tile:active{transform:scale(.95)}
   <button id="playersX">Done</button>
 </div></div>
 
+<div class="ov" id="scoresOv"><div class="sheet">
+  <h2>Scores</h2>
+  <ul id="slist" class="scores"></ul>
+  <p class="note">Games add points on their own. Use plus and minus to award extra or fix a mistake.</p>
+  <div class="row"><button id="sreset">Reset scores</button><button id="scoresX" class="gold">Done</button></div>
+</div></div>
+
+<div class="ov" id="chatOv"><div class="sheet">
+  <h2>Chat</h2>
+  <div id="clog" aria-live="polite"></div>
+  <div class="row" id="cquick"></div>
+  <div class="row"><input id="cmsg" maxlength="200" placeholder="Message" aria-label="Message"><button id="csend" class="go" style="flex:0 0 auto">Send</button></div>
+  <p class="note" id="cNo">Chat works inside a room. Tap Room to create or join one.</p>
+  <button id="reportBtn" style="font-size:12px;padding:7px">Report this room</button>
+  <button id="chatX">Close</button>
+</div></div>
+
 <div class="ov" id="ageOv"><div class="sheet">
   <h2>Adults only</h2>
   <p>Flirty and Spicy have romantic and suggestive prompts. Only continue if everyone playing is 18 or older and happy to play at this level.</p>
@@ -156,6 +227,8 @@ button:active,.tile:active{transform:scale(.95)}
     <p class="note">A room puts the same game on every phone. Friends far away can join too.</p>
     <label class="note" for="myname">Your name</label>
     <input id="myname" maxlength="14" placeholder="Your name">
+    <input id="rtitle" maxlength="30" placeholder="Room name (optional)" aria-label="Room name">
+    <label class="pub"><input type="checkbox" id="rpublic"><span id="pubLbl">Public room: anyone can find and join</span></label>
     <button id="rcreate" class="go">Create a room</button>
     <div class="row"><input id="rcode" maxlength="4" placeholder="CODE" aria-label="Room code"><button id="rjoin">Join room</button></div>
   </div>
@@ -165,6 +238,8 @@ button:active,.tile:active{transform:scale(.95)}
     <button id="rinvite" class="gold">Copy invite link</button>
     <button id="rleave">Leave room</button>
   </div>
+  <button id="pubBtn">Find public rooms</button>
+  <ul id="pubList" class="lst"></ul>
   <p class="note" id="rNo" style="display:none">Rooms need the Firebase config in this file. Pass-the-phone play works without it.</p>
   <button id="roomX">Close</button>
 </div></div>
@@ -184,124 +259,272 @@ const FIREBASE_CONFIG={
 </script>
 
 <script id="content">
-// ---------- Prompts ----------
-const TRUTH={chill:[
-"What is the most childish thing you still do?","Which song do you secretly know every word of?","What is the worst gift you ever received?",
-"Who in this group would you call first in an emergency?","What is the longest you have gone without showering?","What was your most embarrassing moment in school?",
-"What lie did you tell your parents that they still believe?","Which app do you waste the most time on?","What is the weirdest food combination you enjoy?",
-"What nickname do you hate being called?","What is the last thing you searched for on your phone?","Have you ever pretended to be on a call to avoid someone?",
-"What is your worst habit?","Which film made you cry?","What is the silliest thing you have argued about?",
-"What did you want to be when you were ten?","What is the most money you have wasted on one thing?","Have you ever blamed someone else for something you did?",
-"What is one thing you are terrible at but pretend to be good at?","What is the strangest dream you remember?"],
-bold:[
-"Who in this room have you gossiped about most recently?","What is the biggest lie you have told this year?","Who here would you never lend money to, and why?",
-"What is your most embarrassing crush story?","What is the pettiest reason you stopped talking to someone?","What message would you least like the group to read on your phone?",
-"What is something you have done that you hope your family never finds out?","Who here do you think is the worst driver or passenger?",
-"What is the meanest thing you have said behind someone's back?","What secret have you kept the longest?","Which friend's cooking do you secretly dislike?",
-"What is the most trouble you have ever been in?"]};
-const DARE={chill:[
-"Speak only in Sheng until your next turn.","Do your best matatu conductor call for a full ten seconds.","Dance with no music for fifteen seconds.",
-"Talk like a news anchor until your next turn.","Do ten squats while singing the national anthem.","Let the group choose a new nickname for you for the rest of the game.",
-"Walk across the room like a runway model.","Imitate someone in the room until somebody guesses who.","Sing the chorus of the last song you played.",
-"Try to lick your elbow.","Speak in a whisper until your next turn.","Do your best impression of a Kenyan politician giving a speech.",
-"Balance a spoon or pen on your nose for five seconds.","Say the alphabet backwards as far as you can.","Laugh like a villain for ten seconds.",
-"Give a one-minute sales pitch for the nearest object.","Pretend to be a goalkeeper saving a penalty in slow motion.","Do your best chicken walk around the room."],
-bold:[
-"Let the person on your left post a harmless status on your phone.","Call a friend and sing happy birthday to them.","Show the group the last photo in your gallery.",
-"Let the group go through your phone's emoji history.","Send a voice note of you singing to the family group.","Swap an item of clothing with the person on your right until your next turn.",
-"Let someone draw on your hand with a pen.","Eat a spoonful of something the group picks from the kitchen.","Text the fifth person in your contacts: I know what you did.",
-"Do your best catwalk outside for ten seconds."]};
-const NEVER=[
-"missed a matatu stage because I was asleep","sent a text to the wrong person","pretended to like a gift","been locked out of my own house",
-"laughed so hard I cried in public","eaten food that fell on the floor","forgotten someone's name right after meeting them","faked being sick to skip school or work",
-"sung loudly in the shower","walked into a glass door","replied to a message a week late and blamed the network","dropped my phone in water",
-"fallen asleep in class or a meeting","waved back at someone who was not waving at me","lied about my age","stayed up all night watching a series",
-"eaten a whole chapati stack alone","got lost in my own town","cried during a cartoon","argued with a boda rider over fare",
-"forgotten my M-Pesa PIN","practised a speech in the mirror","run from a chicken, goat or dog","burnt food so badly the sufuria was thrown away"];
-const LIKELY=[
-"show up two hours late and blame traffic","become famous","forget their own birthday","cry at a wedding","survive a week with no phone",
-"start a business and actually make it work","laugh at the wrong moment","fall asleep first at a party","eat the last piece without asking",
-"become president","get lost with Google Maps open","adopt ten cats","win a dance battle","spend their whole salary in one weekend",
-"talk their way out of trouble","send a risky text and switch off their phone","go viral for the wrong reason","move abroad and never come back",
-"start singing in public","forget where they parked","fight for the aux cable","cook for everyone without being asked"];
-const RATHER=[
-["Eat ugali every meal for a year","Never eat ugali again"],["Always be ten minutes late","Always be an hour early"],
-["Have no phone for a month","Have no friends to see for a month"],["Be able to fly","Be invisible"],
-["Live in Nairobi forever","Live upcountry forever"],["Only whisper","Only shout"],
-["Know every language","Play every instrument"],["Have free data for life","Have free fuel for life"],
-["Never eat nyama choma again","Never eat chapati again"],["Be very rich and unknown","Be famous and broke"],
-["Go back ten years","Jump forward ten years"],["Always say what you think","Never speak again"],
-["Fight one horse-sized chicken","Fight a hundred chicken-sized horses"],["Lose your phone","Lose your wallet"],
-["Have a rewind button for life","Have a pause button for life"],["Take a matatu at rush hour daily","Walk five kilometres daily"],
-["Be the funniest person in the room","Be the smartest person in the room"],["Only watch films","Only listen to music"]];
+// ---------- Prompt decks ----------
+// Levels: family (all ages), teen (13+), flirty (18+), spicy (18+)
+// {a} = any other player. {o} = a partner (opposite gender by default), {oh} = him/her, {os} = his/her
+const TRUTH={
+family:[
+"What is the worst lie you told a teacher?","Which relative do you avoid at family gatherings, and why?","What is the most ridiculous thing you believed as a child?",
+"What is the longest you have ever slept in one go?","Which smell takes you straight back to childhood?","What job would you refuse even for a million shillings?",
+"What is the last thing you broke and hid?","Which song do you skip every single time?","What is your go-to excuse when you are late?",
+"If your life had a theme song, what would it be?","What tiny thing can ruin your whole day?","Who in this room would make the worst roommate?",
+"What would {a}'s autobiography be called?","What is the strangest thing you have eaten for a bet?","Which school subject did you only pretend to understand?",
+"What is the most useless thing you own and refuse to throw away?","What did you do with your first salary or pocket money?","Who here would you trust to plan your birthday, and who never?",
+"What is the oldest thing in your fridge or bag right now?","Which animal were you in a past life?","What is the most embarrassing ringtone you ever had?",
+"What is one thing {a} does better than you?","What is the worst fashion trend you followed?","If you could unsend one message, which one?",
+"What was your worst ever punishment at home?","What is the funniest thing you have overheard in a matatu?","Which food do you pretend to like to be polite?",
+"What is the laziest thing you have ever done?","If {a} gave you a goat, what would you name it?","What is the worst thing you have said to a teacher or boss by accident?",
+"Which app would you delete from everyone's phone?","What can most adults do that you still cannot?"],
+teen:[
+"Who here would you swap phones with for a day, and who never?","What is the biggest thing you have got away with?","Which friend do you compare yourself to the most?",
+"What do you only pretend to care about?","Who was the last person you ignored on purpose?","What is the worst thing you have said in anger?",
+"Which of your friends would your parents ban if they knew everything?","What is your most embarrassing memory with someone in this room?","What have you lied about to seem cooler?",
+"Who here gives the worst advice?","What is the most you have spent to impress people?","What do you judge people for, even though you do it too?",
+"Which group chat would you leave if nobody could see?","What is your worst habit when nobody is watching?","Who was your worst friend ever, and what did they do?",
+"What is the last screenshot you took of someone's message?","What is the meanest nickname you have given someone?","Who here talks the most and says the least?",
+"What is the worst thing you did to a sibling or cousin?","Have you ever faked being sick to avoid someone here?","What secret did you promise to keep and then tell?",
+"What do you wish people here knew about you?","What is your most unpopular opinion?","Who in this room has changed the most since you met them?",
+"What are you still bitter about?","What is the worst trouble a lie has landed you in?","Which of your online personas is the fakest?",
+"What would you do if you were invisible for one school or work day?","Who do you secretly think you are better than?","What is the most childish grudge you still hold?"],
+flirty:[
+"What is the most attractive quality a person can have that is not looks?","What is your biggest ick?","What is the cheesiest line that would actually work on you?",
+"{o} asks: what was your first impression of {oh}?","Who was the one that got away?","What is the longest you have had a crush without saying anything?",
+"What is your perfect lazy Sunday with a partner?","What is the most embarrassing thing you have done in front of a crush?","What would make you say yes to a second date straight away?",
+"Do you fall first or fall harder?","What small thing does {o} do that you find charming?","Have you ever dated someone just because you were bored?",
+"What is the worst way you have turned someone down?","Which celebrity would you leave your partner for, in theory?","What is the most thoughtful gift an admirer ever gave you?",
+"What pet name would you give {o} if you were dating?","What is your texting red flag?","Would you rather be chased or do the chasing, and why?",
+"What is the fastest you have ever caught feelings?","What do you wear when you want to be noticed?","What did an ex teach you about yourself?",
+"Who here would be the best partner on paper?","What is the boldest thing you have done to get someone's number?","What is the most romantic place in Kenya, and who would you take?",
+"Have you ever fallen for a friend's crush?","When you like someone, are you obvious or invisible?","What is your dealbreaker that sounds silly out loud?",
+"What would your perfect partner cook for you?","Finish this for {o}: I would date you if…","What last gave you butterflies?"],
+spicy:[
+"What is the most spontaneous thing you have done with a partner?","What is your go-to move when you want someone?","What was the most memorable kiss of your life, and where?",
+"What do you find attractive that you would never admit sober?","Where do you most like to be touched first?","What is the riskiest text you have ever sent?",
+"What is the best compliment you have had about your body?","Have you ever broken a bed, a chair or anything else?","What do you honestly wear to bed?",
+"What is the longest make-out session you have had?","Which fictional character would you spend a night with?","What is the quickest way to get you in the mood?",
+"What is the naughtiest thing you have done in your parents' house?","Which past fling would you revisit for one night?","Have you ever been attracted to two friends at once?",
+"What could {o} wear that would drive you crazy?","What is the most public place you have got away with something?","What is your view on a kiss on the first night?",
+"What sound or word undoes you?","Have you ever woken up next to a regret? One sentence.","What is the wildest thing you have agreed to in the moment?",
+"What is your after-dark talent?","Who in this room has the most kissable lips?","What have you done that would shock everyone here?",
+"What is the hottest thing anyone has ever said to you?","Slow and soft or fast and rough, and why?","Which fantasy would you actually act out with the right person?",
+"Have you ever used a friend as an alibi for a night out? Tell it.","What is the most a text has ever turned you on?","If {o} had one hour with you and no rules, what would you suggest?"]};
+
+const DARE={
+family:[
+"Sell {a} an imaginary plot of land on the moon.","Walk like a penguin to the door and back.","Speak like a robot until your next turn.",
+"Host a thirty-second cooking show making tea, with no props.","Let {a} give you a new hairstyle using only their hands.","Hum a song until someone guesses it.",
+"Be a tour guide and give a tour of this room.","Do your best baby cry, then your best grandmother laugh.","Hop on one foot while saying the days of the week backwards.",
+"Interview {a} as if they just won the Olympics.","Draw a portrait of {a} in the air and describe your masterpiece.","Act like a cat that wants food for twenty seconds.",
+"Recite a nursery rhyme as a furious football coach.","Take a pretend phone call from the President.","Freeze like a statue whenever {a} says your name, until your next turn.",
+"Make three animal sounds while doing jumping jacks.","Give an award speech for Best Ugali Eater.","Swim across the room on dry land.",
+"Talk in slow motion until your next turn.","Be {a}'s mirror for thirty seconds: copy everything they do.","Do the worst dance move you know, proudly.",
+"Say 'kuku mdogo wa kaka' five times fast.","Announce the next three players like a boxing ring announcer.","Be a mosquito bothering {a} for fifteen seconds.",
+"Sing your phone number to any tune.","Stand on one leg until your next turn.","Describe your day using only sound effects.",
+"Advertise plain water as if it were brand new.","March around the room like a school parade leader.","Tell a thirty-second bedtime story about {a} and a goat.",
+"Act out a slow-motion replay of yourself scoring a goal.","Beatbox while {a} dances for ten seconds."],
+teen:[
+"Let {a} type a status for you and keep it up for ten minutes.","Show the oldest photo of yourself on your phone.","Call a friend and ask, very seriously, how to boil water.",
+"The group picks an emoji. Say it at the end of every sentence this round.","Read the last voice note you received out loud, word for word.","Change your phone language for the next two rounds.",
+"Let {a} pick a contact for you to send 'I miss you' to.","Show the group your notes app.","Do a dramatic reading of your last five texts with a friend.",
+"Post a selfie with the ugliest face you can make for five minutes.","Let {a} set your alarm tone to anything they like.","Play one full round with your eyes closed.",
+"Speak only in questions until your next turn.","Send your best friend a ten-second voice note of you barking.","Let the group choose your wallpaper for the rest of the day.",
+"Let {a} look at your recent call log.","Wear socks on your hands until your next turn.","Call a relative and tell them you just saw a zebra in town.",
+"Do your best impression of a teacher everyone here knows.","Type a message with your nose and send it to {a}.","Give your phone to {a} for one full round.",
+"Eat a dry piece of bread with no water for one minute.","Reveal your last three YouTube or TikTok searches.","Stand outside and wave at the next person who passes.",
+"Let {a} draw on your face with something washable.","Say something nice about every player, ten seconds each.","Record yourself reading the news and send it to a group chat.",
+"Swap seats and jackets with {a}.","Keep a spoon in your mouth until your next turn.","Let the group rename one contact in your phone."],
+flirty:[
+"Tell {o} what you noticed first about {oh}.","Share a chair with {o} for one round.","Give {o} a forehead kiss.",
+"Feed {o} a bite of something without touching the food with your hands.","Read {o} a made-up love poem, at least four lines.","Take {o}'s hand and tell {os} fortune, romance only.",
+"Dance cheek to cheek with {o} for fifteen seconds.","Take a selfie with {o} as if you are on honeymoon.","Give {o} three compliments, each one bolder than the last.",
+"Text someone you fancy: thinking about you. Show the group the reply later.","Play footsie with {o} for one round.","Fix {o}'s hair or collar gently and hold eye contact for five seconds.",
+"Describe your dream date with {o}, start to finish.","Give {o} a piggyback ride across the room.","Let {o} choose a pet name for you. Answer to it all night.",
+"Draw a heart on {o}'s hand with your finger.","Say {o}'s name the way you would if you were in love.","Sit back to back with {o} and try to stand up together.",
+"Let {o} smell your perfume or cologne and rate it.","Hug {o} for ten full seconds.","Flirt with {o} using only food words.",
+"Give {o} a hand massage for twenty seconds.","Look at {o} and say what you would wear on your first date.","Act out how you would ask {o} to dance at a wedding.",
+"Lean in as if to kiss {o}, then boop {os} nose.","Rest your hand on {o}'s knee for one round.","Tell {o} which of {os} features is the most distracting.",
+"Do a film-style dip with {o}.","Let {o} whisper a dare only you can hear. Do it, or pass.","Sing one line of a love song to {o} on one knee."],
+spicy:[
+"Kiss {o} somewhere above the shoulders. {o} chooses where.","Sit facing {o} on {os} lap for thirty seconds of eye contact.","Whisper to {o} what you would do if the room were empty.",
+"Trail one finger slowly from {o}'s wrist to {os} shoulder.","Kiss {o} on the collarbone.","Swap one piece of clothing with {o} right now.",
+"Let {o} leave a kiss mark, real or pretend, anywhere on your neck.","Slow dance with {o}, hands on {os} waist, for thirty seconds.","Blindfolded, guess who is holding your hand. Three tries.",
+"Kiss {o} for three full seconds, or pass.","Tell {o} your favourite thing about {os} body.","Let {o} trace your lips with one finger.",
+"Breathe on {o}'s neck without touching for ten seconds.","Bite {o}'s shoulder gently, or pass.","Describe out loud the best kiss you could give {o}.",
+"Lie down next to {o} for one round, no talking.","Remove {o}'s jacket, watch or one accessory as slowly as you can.","Give {o} a twenty-second back rub over the shirt.",
+"Let {o} pick any spot on your arm or neck to kiss.","Hold {o}'s wrists gently and keep a three-second stare.","Text someone: I had a dream about you. No follow-up for ten minutes.",
+"Do a strip-tease of one item, like a jacket or a sock.","Eat a sweet or a piece of fruit as seductively as you can while looking at {o}.","Whisper three words in {o}'s ear that would make {oh} blush.",
+"Kiss your way up {o}'s arm from wrist to elbow.","Let {o} sit between your legs, back to your chest, for one round.","Touch foreheads with {o} and breathe together for ten seconds.",
+"Show {o}, on your own hand, how you like to be kissed.","Let {o} blindfold you and kiss you once anywhere on the face.","Tell the group your best bedroom skill in one sentence."]};
+
+const NEVER_F=[
+"eaten off someone else's plate without asking","lied about reading a book or watching a show","walked out of a shop with something by accident","called a teacher or boss mum or dad",
+"fallen off a chair in public","boarded the wrong matatu and stayed quiet about it","left the house in mismatched shoes","talked to myself in a mirror for more than a minute",
+"forgotten my own phone number","cried because of a haircut","used a fake accent with a stranger","been scared by my own reflection",
+"texted 'on my way' before leaving bed","danced alone with the door locked","searched my own name online","hidden from visitors at home",
+"eaten ugali for breakfast","been stuck in a toilet","laughed at a joke I did not understand","mumbled through a song I claimed to know",
+"had a full argument in my head and won","lost a shoe in mud","bargained hard and still been overcharged","greeted a stranger thinking I knew them",
+"been caught singing by someone I did not know was there","slept through an alarm for something important","hidden my vegetables or fed them to a pet","kept a new year's resolution past January",
+"watched a whole season in one day","sent a voice note longer than five minutes","taken more than fifty selfies to post one","blamed the network when I just did not want to reply",
+"been chased by geese, turkeys or a cow","forgotten a relative's name at a family event","eaten the meat and left the ugali for others","fallen asleep on a stranger's shoulder in a bus"];
+const NEVER_T=[
+"copied homework five minutes before class","said my phone was confiscated to avoid replying","lied to my parents about where I was","made a secret second account",
+"been removed from a group chat","left someone on read out of spite","faked a signature","used a cheat sheet",
+"started a rumour by accident","skipped a class or a shift to sleep","borrowed money and conveniently forgotten","pretended to like a friend's friend"];
+const NEVERL={family:NEVER_F,teen:NEVER_F.concat(NEVER_T),
+flirty:["written someone's name next to mine to see how it looks","practised kissing on my hand or a pillow","had a crush on a friend's older sibling","said I was busy to seem less available",
+"been on two dates in one day","liked someone purely for their voice","kept screenshots of a crush's messages","fallen for someone I met online",
+"sent a good morning text to more than one person","had a crush on a matatu or boda rider","pretended to be single","introduced a partner as just a friend",
+"had a secret admirer","cooked to impress and failed","got jealous over a like or a comment","asked a friend to spy on a crush",
+"dedicated a song on the radio or a status","cried on a date","been stood up","had a workplace or classroom romance",
+"kissed someone to make another person jealous","dated someone with the same name as an ex","lied about liking football or a series to bond","checked a partner's phone",
+"had a crush on two best friends","been caught staring and pretended to stretch"],
+spicy:["had a secret hook-up inside my friend group","been caught sneaking out the morning after","sexted in class, church or a meeting","had a one-week fling",
+"kissed someone whose name I did not know","made out in a cinema","answered a phone call in the middle of it","hooked up with someone to get over someone else",
+"been caught by a watchman or a neighbour","lied to my friends about what happened that night","had a hook-up I never told anyone about","sent a risky voice note",
+"gone home with someone from a club","been with someone ten years older or younger","hidden a hickey badly","made out in a matatu, taxi or Uber",
+"had a friends-to-lovers night","flirted my way into a VIP section","been with two people in the same week","played spin the bottle hoping for one specific person",
+"dreamt about a friend's partner","done something in a pool, a lake or the ocean","brought food into the bedroom","fallen asleep in the middle of it",
+"called someone by the wrong name","hooked up at a wedding"]};
+
+const LIKELY_F=[
+"lock themselves out of the house","laugh so hard they snort","become a TikTok star by accident","keep a goat as a pet","reply 'haha' to bad news by mistake",
+"win an argument with a police officer","get on stage uninvited","miss a flight while asleep at the gate","start a band, a church or a cult","eat a whole cake alone",
+"get a tattoo they regret","be known by every shopkeeper in the estate","cry at an advert","bring a full meal to a picnic","be the last one ready",
+"befriend the DJ","run for MCA","give directions and get everyone lost","buy something they saw on a WhatsApp status","sleep in a matatu and wake up in another county",
+"be late because they were choosing an outfit","argue with a mannequin","name their child after a footballer","survive on tea and bread for a month","talk through an entire film",
+"leave the group chat dramatically and rejoin the next day","spend their last coins on airtime","adopt every stray animal","dance at a funeral","start a smokie business",
+"be every auntie's favourite","forget their own wedding date"];
+const LIKELYL={family:LIKELY_F,teen:LIKELY_F,
+flirty:["fall for a stranger's voice on the phone","marry their first love","get a secret valentine","date someone from this room","write a wedding hashtag on the second date",
+"be the reason two people break up","cry during the vows","have an ex at every party","send flowers to themselves","get engaged within three months",
+"be shy until midnight and bold after","fall for a friend's sibling","have the cutest couple photos","flirt without realising","date a celebrity",
+"have a long-distance romance","keep every love letter","reunite with their first crush at forty","plan a surprise proposal","fall in love on holiday",
+"be caught smiling at their phone","have a crush on the waiter by dessert"],
+spicy:["sneak someone in through a window","have a scandalous holiday story","be first to suggest strip anything","leave a party with a stranger","get caught in a car",
+"have a secret folder on their phone","send a bold text and throw the phone across the room","have a fling with a boss or lecturer","own handcuffs","break hearts by accident",
+"kiss two people at one party","wake up in another town","keep a list","start the kissing game","make the neighbours complain",
+"be surprisingly wild","turn a massage into something else","flirt with someone's parent","get a hickey right before a family event","hook up at a wedding",
+"have a no-strings arrangement that grows strings","be thinking about it right now"]};
+
+const RATHERL={
+family:[["Have a pet lion that obeys you","Have a pet elephant that carries you"],["Only eat breakfast foods","Only eat supper foods"],["Sing everything you say","Dance everywhere you walk"],
+["A nose that glows when you lie","Ears that wiggle when you are angry"],["Live in a house made of mandazi","Swim in a pool of chai"],["Be the tallest person in Kenya","Be the shortest"],
+["Never cut your hair again","Never cut your nails again"],["Know how you will die","Know when you will die"],["Wear wet clothes all day","Wear clothes two sizes too small"],
+["Have a rooster crow whenever you enter a room","Have dramatic music play"],["Be chased by one angry hippo","Be chased by fifty angry geese"],["Read minds for a day","Be invisible for a day"],
+["Speak only Sheng forever","Speak only formal English forever"],["Unlimited nyama choma","Unlimited data bundles"],["Sleep on a matatu roof","Sleep in a cow shed"],
+["Give up tea","Give up sugar"],["Always feel a sneeze coming","Always have a song stuck in your head"],["Be a genius nobody listens to","Be average and everybody listens"],
+["Win ten million once","Get ten thousand a week for life"],["Best player on the worst team","Worst player on the best team"],["Meet your great-grandparents","Meet your great-grandchildren"],
+["Lose your sense of taste","Lose your sense of smell"],["A parrot that repeats your secrets","A dog that barks when you lie"],["Travel everywhere by boda","Travel everywhere by donkey"],
+["Every traffic light turns green for you","Never queue again"],["Be famous on TikTok","Be respected in your village"],["Always be overdressed","Always be underdressed"],
+["Have a third arm","Have an eye at the back of your head"]],
+flirty:[["A partner who writes you poems","A partner who cooks for you daily"],["Love at first sight","Friends who slowly become more"],["Be kissed in the rain","Be kissed at sunrise"],
+["Date someone who is always right","Someone who always apologises first"],["A big loud wedding","A secret one with ten guests"],["Have your crush see your search history","Have them see your camera roll"],
+["Hold hands everywhere","Never show affection in public"],["A partner taller than you","A partner funnier than you"],["Get a surprise visit","Get a surprise trip"],
+["A serenade in public","A handwritten letter in private"],["Date someone your ex hates","Date someone your ex adores"],["Know the day you will meet your person","Be surprised"],
+["A partner who loves your family more than you","One who avoids them"],["Share a toothbrush","Share a phone"],["Be proposed to at a stadium","On a quiet beach"],
+["Have your partner choose all your outfits","All your meals"],["A slow dance","A long drive with music"],["Text all day","One long call at night"],
+["Date a morning person","Date a night owl"],["Fall for a great dancer","Fall for a great cook"]],
+spicy:[["A long slow kiss","A quick stolen one"],["Whispering","Eye contact"],["Be undressed","Do the undressing"],
+["A hotel room","The back seat"],["Skinny dip at midnight","Sunbathe topless at noon"],["Massage oil","Ice cubes"],
+["Be woken up with kisses","Be kept up all night"],["Kiss and tell","Never tell anyone anything"],["A partner with too much energy","One who takes forever"],
+["A night you cannot remember","A night you cannot forget"],["Wear something daring for them","Have them wear something daring for you"],["One perfect night a month","An average night every day"],
+["Be teased in public","Be teased in private"],["Shower","Bath"],["A surprise at the door","A plan you both wait for all week"],
+["Know what your partner fantasises about","Keep the mystery"],["Hands tied","Blindfolded"],["Kitchen counter","Living-room floor"],
+["Hear what they want","Show what you want"],["Slow music","No music at all"]]};
+RATHERL.teen=RATHERL.family;
+
+const DUEL=[
+"Mirror match: one leads, the other copies. First to slip loses, then swap.","Sock toss: land a rolled sock on a chair from five steps. Best of five.","Poker face: the group tells jokes. First to smile loses.",
+"Odds and evens: both show fingers on three. Odd total, the first player wins; even, the second. Best of five.","Balance a spoon on your nose. Longest wins.","Name that tune: the group hums a song. First to shout the title wins.",
+"Spelling bee: the group picks a hard word for each of you. A miss loses.","Paper plane: furthest throw wins.","Category clash: animals. No repeats, two seconds each.",
+"One-legged tug: hold hands, each on one leg. First to put a foot down loses.","Tallest tower: stack whatever is nearby for thirty seconds.","Count down from thirty to one. Fastest without a mistake wins.",
+"Bottle flip: first to land a bottle upright wins.","Wink war: wink with alternate eyes as fast as you can. The group judges.","The group picks a number from one to twenty. Closest guess wins.",
+"Quick draw: both draw a matatu in ten seconds. The group votes.","Memory chain: I went to the market and bought… Add one item each. First to forget loses.","Slow race: the slowest to cross the room without stopping wins.",
+"Whistle a full tune. First to laugh or run out of breath loses.","Lip sync battle, fifteen seconds each. The group votes.","Reflex drop: one drops a banknote, the other catches it between two fingers. Three tries each.",
+"Kiswahili proverbs: take turns. First to stall loses.","Elbow coin: balance a coin on your elbow, flick and catch it. Best of three.","Wall sit. First to drop loses.",
+"Riddles: each asks the other one. A wrong answer loses.","The group asks a question about one of its members. First correct answer wins."];
+
+const GROUP=[
+"Go round naming fruits. Hesitate for two seconds and you take a dare.","Thumbs on the table. The last thumb down answers a truth.","Everyone copies the spinner's pose. The spinner picks the worst copy, who takes a dare.",
+"Count to twenty as a group, one voice at a time, in no set order. If two speak together, both take a dare.","Eyes closed, everyone points at the funniest person. That person chooses who takes a dare.","Whoever has the lowest phone battery takes a truth.",
+"The youngest player gives a dare to the oldest.","Everyone stands. The spinner makes statements; sit when one is true for you. First to sit takes a truth.","Whoever posted a status most recently takes a dare.",
+"Go round saying words that rhyme with chai. First to fail takes a dare.","The spinner hums a song. Whoever guesses it hands a dare to anyone.","Everyone puts a hand in. On three, palm up or palm down. The smaller side takes a truth."];
+
+// ---------- Long-distance decks: everything here can be done over chat, voice note or a call ----------
+const DARE_FAR={
+family:[
+"Send the group a selfie with your silliest face.","Send a voice note singing the chorus of your favourite song.","Describe the view from your window like a tour guide, by voice note.",
+"Send {a} a voice note in your best news-anchor voice.","Type your next three chat messages with your eyes closed.","Find something red near you and show it within twenty seconds.",
+"Send a photo of your shoes and tell their life story.","Do ten jumping jacks and send proof.","Let {a} choose your chat name for one round.",
+"Send a voice note of your best animal impression. The group guesses.","Draw {a} in thirty seconds and send a photo of it.","Send the oldest photo in your gallery that you are happy to share.",
+"Describe your room in exactly ten words.","Send a voice note greeting everyone in three languages.","Send a photo of the last thing you ate or drank and rate it out of ten.",
+"Call {a} and speak only in questions for thirty seconds.","Send five emojis that tell the story of your day. The group guesses.","Balance something on your head and send a photo.",
+"Send a voice note of a tongue twister said three times fast.","Show the group the strangest object within arm's reach.","Write a two-line poem about {a} in the chat.","Send a photo of your best dance pose."],
+teen:[
+"Send the group a screenshot of your home screen.","Post a status chosen by {a} and keep it for ten minutes.","Send a voice note reading your last sent message dramatically.",
+"Send the fifth photo in your gallery, no swapping.","Tell the chat your screen time for today, with proof.","Voice note: sing happy birthday to {a} like an opera singer.",
+"Send a screenshot of your most-used emojis.","Let {a} pick a word. Use it in every message this round.","Text someone outside the game: guess what I just did. Share the reply.",
+"Send your most embarrassing saved meme.","Record a ten-second advert for yourself and send it.","Share the last song you played, no skipping ahead.",
+"Send a selfie from the worst angle you can find.","Use a profile picture the group picks for one hour.","Send a voice note doing an impression of {a}.",
+"Type with your elbow for your next two messages.","Show the last thing you searched for.","Call {a} and stay silent for ten seconds before speaking.",
+"Send a photo of the messiest corner near you.","Whisper a spooky two-sentence story in a voice note.","Send the group your best fake-crying selfie.","Send a voice note of your most dramatic sneeze."],
+flirty:[
+"Send {o} a voice note saying good morning the way you would to someone you like.","Send {o} your best selfie from today.","Text {o} three compliments, each bolder than the last.",
+"Send {o} a song that makes you think of {oh}.","Write {o} a four-line love poem in the chat.","Call {o} and say goodnight in your softest voice.",
+"Send {o} the emoji that best describes {oh}, and explain.","Save {o} under a pet name and send proof.","Describe your perfect first date with {o} in a voice note.",
+"Send a selfie blowing a kiss to {o}.","Tell {o} what you would cook if {oh} came over tonight.","Send {o} a pickup line by voice note, with full confidence.",
+"Plan a pretend trip with {o}: where, when and one thing you would pack.","Send {o} a photo of something near you that reminds you of {oh}.","Tell {o} your first impression of {oh} and your current one.",
+"Record yourself saying {o}'s name five different ways.","Text {o}: I have been thinking about you. Add one true reason.","Send {o} a selfie with a hand heart.",
+"Tell the chat one thing you would miss about {o} if the game ended now.","Video call {o} for sixty seconds of eye contact, no talking.","Send {o} a voice note singing one line of a love song.","Ask {o} one question you have always wanted to ask."],
+spicy:[
+"Send {o} a voice note of what you would whisper if you were there.","Text {o} what you would do on a night with no curfew.","Send {o} the selfie you think you look hottest in.",
+"Describe to {o}, by voice note, the best kiss you could give {oh}.","Tell {o} what you would wear if {oh} were coming over tonight.","Send {o} one word for how you want to be kissed.",
+"Text {o}: guess what I am thinking about. Then tell {oh}.","Send {o} a voice note saying {os} name as seductively as you can.","Tell {o} where you would kiss {oh} first.",
+"Describe your ideal night in with {o} in three texts.","Send {o} a late-night style text, right now.","Tell {o} the most attractive thing about {os} voice.",
+"Bite your lip in a selfie and send it to {o}.","Tell {o} one thing you would do if distance were not a problem.","Send {o} a song for the bedroom playlist and say why.",
+"Confess to {o} one thought you have had about {oh}.","Send a voice note moaning the name of your favourite food.","Tell {o} your biggest turn-on in one sentence.",
+"Video call {o} and hold a ten-second stare without smiling.","Text {o} a truth you would only say after midnight.","Send {o} a photo of your smile only.","Tell {o} what you would want {oh} to whisper to you."]};
+const DUEL_FAR=[
+"First to send a selfie holding a spoon wins.","Typing race: first to send 'the quick brown boda overtakes the lazy matatu' with no typos wins.","First to send a photo of something blue wins.",
+"Emoji story: each sends a film title in emojis. First one the group guesses wins.","Voice note battle: best matatu conductor impression. The group votes.","First to send a photo with three different fruits or vegetables wins.",
+"The group asks one question. First correct answer in the chat wins.","Voice note: whoever holds a note longest wins.","Rhyme battle in the chat: take turns rhyming with chai. First to stall loses.",
+"Selfie pose-off: both send a superhero pose. The group votes.","First to send a voice note counting down from twenty without a mistake wins.","Scavenger hunt: first to show a key, a coin and a cup together wins.",
+"The group posts a word. First to send it spelled backwards wins.","First to send a photo of the sky wins."];
+const GROUP_FAR=[
+"Everyone sends one emoji on three. Anyone who matches another player takes a dare.","Last to send a selfie takes a dare.","Everyone posts their battery percentage. Lowest takes a truth.",
+"Everyone types a Kenyan food. Any repeat takes a dare.","First to send a photo of a shoe is safe. Last takes a truth.","Everyone votes in the chat for who takes a dare. Majority rules.",
+"Everyone sends a voice note laughing. The group picks the worst laugh, who takes a dare.","Last to type 'kadi' in the chat takes a truth.","Everyone shares their screen time. Highest takes a dare.",
+"Everyone sends their last-used emoji. The spinner picks one owner to take a dare."];
+const dDeck=s=>s.far?DARE_FAR:DARE,dKey=s=>(s.far?'fdare-':'dare-')+L(s);
+const duelDraw=s=>draw(s,s.far?'fduel':'duel',s.far?DUEL_FAR:DUEL),groupDraw=s=>draw(s,s.far?'fgroup':'group',s.far?GROUP_FAR:GROUP);
+
+const LIETOPICS=["your childhood","school days","food you have eaten","places you have been","your family","embarrassing moments","jobs or hustles","your phone",
+"celebrity encounters","things you have broken","injuries and scars","your talents","your fears","your love life","things you have won","trouble you have been in"];
+
 const CHARADES=[
 "Matatu conductor","Boda boda rider","Roasting nyama choma","Cooking ugali","Flipping a chapati","Maasai jumping dance","Giraffe","Flamingo",
 "Sending M-Pesa","Picking tea","Marathon runner","Mama mboga","Traffic police officer","Rain on a mabati roof","Power blackout","Slow WiFi",
 "Taking a selfie","Goalkeeper","DJ","Pilot","Barber","Fishing on Lake Victoria","Hippo","Tourist on safari","Crossing a busy road","Bargaining at the market",
-"Football commentator","Mosquito at night","Church choir","Tightrope walker","Climbing Mount Kenya","Washing clothes by hand","Chasing a chicken","Eating a hot samosa"];
+"Football commentator","Mosquito at night","Church choir","Tightrope walker","Climbing Mount Kenya","Washing clothes by hand","Chasing a chicken","Eating a hot samosa",
+"Missing the last matatu","Watchman asleep on duty","Dodging a pothole","Queueing at the bank","Wedding MC","Stuck in a lift","Phone at one percent","Monkey stealing food",
+"Getting a haircut you hate","Riding a camel","Cutting a cake at a wedding","Tasting very hot pilipili","Carrying water on your head","Teacher catching a sleeping student"];
 const FIVE=[
 "Kenyan counties","things inside a matatu","football clubs","fruits","Kenyan foods","animals in the Maasai Mara","phone brands","things you take to school",
 "African countries","Kenyan towns","things that are red","musicians","things in a kitchen","sports","excuses for being late","things you do on a Sunday",
-"TV shows","things sold at a kiosk","car brands","words in Sheng","things found at the beach","jobs","things with wheels","colours"];
-const SECRET={Food:["Ugali","Chapati","Pilau","Mandazi","Samosa","Nyama choma","Githeri"],Places:["Mombasa","Nairobi","Naivasha","Maasai Mara","Kisumu","Mount Kenya"],
-Animals:["Lion","Elephant","Giraffe","Zebra","Hippo","Flamingo"],Things:["Matatu","Boda boda","Smartphone","Football","Umbrella","Sufuria"],
-Jobs:["Teacher","Doctor","Pilot","Farmer","Chef","Police officer"]};
-
-// ---------- Levels: family (all ages), teen (13+), flirty (18+), spicy (18+) ----------
-// {o} = another player (opposite gender by default), {oh} = him/her, {os} = his/her
-TRUTH.family=TRUTH.chill;TRUTH.teen=TRUTH.bold;DARE.family=DARE.chill;DARE.teen=DARE.bold.filter(x=>x.indexOf('Swap an item')<0);
-TRUTH.flirty=[
-"Who in this room would you most like to go on a date with?","What is the first thing you notice in someone you find attractive?","Describe your best kiss without naming names.",
-"{o} wants to know: what is your type?","What is the most romantic thing you have ever done for someone?","Have you ever had a crush on a friend's partner?",
-"What is your best pickup line? Use it on {o}.","Rate {o}'s style out of ten and say why.","What is the worst date you have ever been on?",
-"Who was your first crush and what happened?","What makes you jealous in a relationship?","When did you last look up an ex online?",
-"What would {o} have to do to win you over?","What is your own biggest red flag when dating?","What is the sweetest thing {o} could say to you right now?",
-"Have you ever liked two people at the same time?"];
-TRUTH.spicy=[
-"What is your biggest turn-on?","What is your biggest turn-off in bed?","Where is the most daring place you have ever made out?",
-"Who in this room would you kiss if nobody would ever find out?","What is the wildest thing still on your bedroom bucket list?","Have you ever sent a risky photo to the wrong person?",
-"What is your body count? Answer or pass.","What is the most attractive thing about {o}?","Describe your ideal night with a partner in three words.",
-"What outfit on a partner do you find irresistible?","Have you ever had a dream about someone in this room?","What is the longest dry spell you have had?",
-"Lights on or lights off, and why?","What is one thing you have always wanted to try but never asked for?","What would you do with {o} on a perfect date night?",
-"What is the boldest move you have ever made on someone?"];
-DARE.flirty=[
-"Give {o} your best compliment while holding eye contact.","Hold hands with {o} until your next turn.","Serenade {o} with a love song for fifteen seconds.",
-"Whisper something sweet in {o}'s ear.","Slow dance with {o} for twenty seconds, music or not.","Kiss {o} on the cheek.",
-"Propose to {o} on one knee, full speech.","Stare into {o}'s eyes for thirty seconds without laughing.","Send a flirty text to your crush and show the group.",
-"Give {o} a ten-second shoulder massage.","Use your best pickup line on {o}.","Swap an item of clothing with the person on your right until your next turn.",
-"Describe {o} as if you were writing {os} dating profile.","Blow a kiss to everyone in the room, one by one.","Show the group your most flattering selfie.",
-"Do your best slow-motion romantic movie run across the room."];
-DARE.spicy=[
-"Kiss {o} on the lips, or pass.","Sit on {o}'s lap until your next turn.","Whisper your wildest fantasy in {o}'s ear.",
-"Give {o} a slow thirty-second neck massage.","Kiss {o} on the neck.","Take off one item: jacket, socks or an accessory.",
-"Let {o} blindfold you and feed you something from the kitchen.","Do your most seductive dance for {o} for fifteen seconds.","Trace a word on {o}'s back and let {oh} guess it.",
-"Hold eye contact with {o} for seven seconds, noses touching.","Give {o} your best bedroom eyes for ten seconds.","Tell {o} exactly what you find hot about {oh}.",
-"Make out with the back of your own hand like it is your crush.","Kiss {o}'s earlobe.","Do a slow body roll for the whole room.",
-"Read your last flirty text out loud in your most seductive voice."];
-const NEVERL={family:NEVER,teen:NEVER,
-flirty:["kissed someone on a first date","had a crush on a friend's sibling","sent a flirty text to the wrong person","been on a blind date","dated two people at once","lied about my relationship status",
-"kissed someone in this room","had a crush on a teacher or boss","gone back to an ex","been caught checking someone out","used a pickup line that worked","ghosted someone","fallen for a best friend","written a love letter"],
-spicy:["made out in a car","been caught in the act","sent a risky photo","had a one-night stand","kissed more than one person in one night","gone skinny dipping","hooked up at a party",
-"had a friends-with-benefits arrangement","done it somewhere public","faked it","had a crush on someone in this room","played a stripping game","had a fling on holiday","been walked in on"]};
-const LIKELYL={family:LIKELY,teen:LIKELY,
-flirty:["fall in love on the first date","text their ex tonight","have a secret admirer","flirt their way out of a fine","get married first","date someone their friends cannot stand",
-"slide into a celebrity's DMs","break the most hearts","kiss on the first date","forget an anniversary","plan the most romantic date","cry over a love song"],
-spicy:["have a one-night stand","get caught making out","send a risky text to the family group","be hiding the wildest secret","date two people at once","hook up with an ex",
-"be the best kisser","make the first move","have a secret fling","skinny dip on a dare","own the most daring outfit","be the loudest"]};
-const RATHERL={family:RATHER,teen:RATHER,
-flirty:[["Date someone gorgeous but boring","Date someone average but hilarious"],["Get a love letter","Get a surprise date"],["Know everyone who has a crush on you","Never know"],
-["Let your partner read all your chats","Read all of theirs"],["Kiss on the first date","Wait a month"],["Date your best friend's ex","Have your ex date your best friend"],
-["Never cuddle again","Never kiss again"],["A partner who is too jealous","A partner who never gets jealous"],["Be asked out in public","Be asked out by text"]],
-spicy:[["Lights on","Lights off"],["Morning","Late night"],["Great kisser, bad in bed","Bad kisser, great in bed"],["Have your browser history leaked","Have your gallery leaked"],
-["A wild weekend away","A slow night in"],["Tell your partner every fantasy","Hear every one of theirs"],["Be loud","Be silent"],["Always make the first move","Never make the first move"],
-["Kiss the person on your left","Kiss the person on your right"]]};
+"TV shows","things sold at a kiosk","car brands","words in Sheng","things found at the beach","jobs","things with wheels","colours",
+"Kenyan musicians","things you find in a handbag","reasons to call in sick","things that smell bad","things mothers always say","apps on your phone",
+"things you do before bed","Kenyan lakes or rivers","things at a wedding","things you would grab in a fire","vegetables","things in a classroom"];
+const SECRET={Food:["Ugali","Chapati","Pilau","Mandazi","Samosa","Nyama choma","Githeri","Mutura","Smokie pasua"],Places:["Mombasa","Nairobi","Naivasha","Maasai Mara","Kisumu","Mount Kenya","Diani","Nakuru"],
+Animals:["Lion","Elephant","Giraffe","Zebra","Hippo","Flamingo","Warthog","Crocodile"],Things:["Matatu","Boda boda","Smartphone","Football","Umbrella","Sufuria","Jiko","Kiondo"],
+Jobs:["Teacher","Doctor","Pilot","Farmer","Chef","Police officer","Conductor","Barber"],Events:["Wedding","Graduation","Funeral","Football match","Church service","Birthday party"]};
+const WHEEL=['Truth','Dare','Free pass','Double dare','Group dare','Pick a victim','Hot truth','Duel'];
 </script>
 
 <script>
 // ---------- State ----------
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
-let state={players:[],genders:{},pair:'opp',level:'family',game:null,g:{},rev:0};
+let state={players:[],genders:{},pair:'opp',level:'family',far:false,used:{},scores:{},meta:{},av:{},game:null,g:{},rev:0};
 let adultOk=false,pendingLevel=null;
 let db=null,ref=null,unsub=null,room=null,myName='',peek=false,lastAngle=0,writing=Promise.resolve();
 function h(tag,attrs,...kids){
@@ -315,10 +538,12 @@ const rnd=(a,not)=>{let x;do{x=a[Math.floor(Math.random()*a.length)];}while(a.le
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 function act(fn){
+  const xp0=(state.scores||{})[myName]||0;
   const ns=clone(state);fn(ns);ns.rev=(ns.rev||0)+1;state=ns;
-  store('michezo-players',JSON.stringify(state.players));store('michezo-set',JSON.stringify({genders:state.genders,pair:state.pair,level:state.level}));
+  const xp1=(state.scores||{})[myName]||0;if(xp1>xp0&&window.PL&&state.players.indexOf(myName)>=0)PL.addXp(xp1-xp0);
+  store('michezo-players',JSON.stringify(state.players));store('michezo-set',JSON.stringify({deckV:2,far:!!state.far,genders:state.genders,pair:state.pair,level:state.level,used:state.used,scores:state.scores}));
   try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
-  if(ref){const body=clone(state),r=ref;writing=writing.then(()=>r.set(body)).catch(()=>toast('Could not sync. Check your connection.'));}
+  if(ref){const m=state.meta||{},body=Object.assign(clone(state),{kind:'party',public:!!m.public,partner:m.partner||null,at:Date.now()}),r=ref;writing=writing.then(()=>r.set(body)).catch(()=>toast('Could not sync. Check your connection.'));}
   render();
 }
 const meIdx=()=>room?state.players.indexOf(myName):-1;
@@ -327,25 +552,43 @@ const P=(s,i)=>s.players[((i%s.players.length)+s.players.length)%s.players.lengt
 const LEVELS=[['family','Family','All ages'],['teen','Bold','13+'],['flirty','Flirty','18+'],['spicy','Spicy','18+']];
 const L=s=>s.level||'family',adult=l=>l==='flirty'||l==='spicy';
 function setLevel(l){
+  if(adult(l)&&room&&state.meta&&state.meta.public)return toast('Public rooms stay at Family or Bold.');
   if(adult(l)&&!adultOk){pendingLevel=l;document.getElementById('ageOv').classList.add('on');return;}
-  act(s=>{s.level=l;const G=GAMES[s.game];if(G&&G.lv)s.g=Object.assign(G.init(s),s.game==='tod'?{p:s.g.p||0}:{});});
+  act(s=>{s.level=l;const G=GAMES[s.game];if(G&&G.re)s.g=G.init(s);else if(s.game==='tod')s.g.kind=s.g.text=null;else if(s.g&&s.g.dare)setDare(s);});
 }
-function lvlBar(s){return h('div',{class:'row seg lv'},LEVELS.map(x=>h('button',{class:L(s)===x[0]?'on':'',onclick:()=>setLevel(x[0])},x[1],h('small',null,x[2]))));}
-// Picks a prompt and fills in a partner. Returns [template,text].
-function fill(list,s,pi,not){
-  const me=P(s,pi),gs=s.genders||{},mg=gs[me];
-  for(let k=0;k<60;k++){
-    const t=rnd(list,not);if(t.indexOf('{o')<0)return[t,t];
-    let c=s.players.filter(p=>p!==me);
-    if(s.pair!=='any'){if(!mg)continue;c=c.filter(p=>gs[p]&&gs[p]!==mg);}
-    if(!c.length)continue;
-    const o=rnd(c),og=gs[o];
-    return[t,t.replace(/\{o\}/g,o).replace(/\{oh\}/g,og==='m'?'him':og==='f'?'her':'them').replace(/\{os\}/g,og==='m'?'his':og==='f'?'her':'their')];
+function farBtn(s){return btn(s.far?'Long distance: on. Dares work over chat and calls':'Long distance: off. Tap if you are playing apart',s.far?'on gold far':'far',()=>act(s=>{
+  s.far=!s.far;if(s.game==='tod')s.g.kind=s.g.text=null;else if(s.game==='duel'){s.g.a=-1;s.g.text=null;}else if(s.g&&s.g.dare)setDare(s);}));}
+const lvlBar=s=>h('div',{class:'lvw'},lvlRow(s),farBtn(s));
+function lvlRow(s){return h('div',{class:'row seg lv'},LEVELS.map(x=>h('button',{class:L(s)===x[0]?'on':'',onclick:()=>setLevel(x[0])},x[1],h('small',null,x[2]))));}
+// Draws from a deck with no repeats until the whole deck has been used. ok(item) may transform or reject an item.
+function draw(s,key,list,ok){
+  s.used=s.used||{};let u=s.used[key]||[];
+  for(let pass=0;pass<2;pass++){
+    const idx=list.map((_,i)=>i).filter(i=>u.indexOf(i)<0);
+    for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+    for(const i of idx){const r=ok?ok(list[i]):list[i];if(r){u.push(i);s.used[key]=u;return r;}}
+    u=[];
   }
-  const t=list.find(x=>x.indexOf('{o')<0)||'Tell the group a secret.';return[t,t];
+  s.used[key]=[];return null;
 }
-const LOOK={bottle:['#3fe0c5','⟳'],tod:['#ff6a5c','?!'],never:['#f0b63a','5'],rather:['#4fc3f7','or'],likely:['#ff7ab8','☞'],charades:['#b6e34a','60'],five:['#ff9838','5s'],imposter:['#b79bff','?'],dice:['#f5ecd6','⚄']};
+// Fills {a} with any other player and {o} with a partner under the pairing rule. Returns null if it cannot.
+function subst(t,s,pi){
+  const me=P(s,pi),gs=s.genders||{},others=s.players.filter(p=>p!==me);
+  if(t.indexOf('{a}')>=0){if(!others.length)return null;t=t.replace(/\{a\}/g,rnd(others));}
+  if(t.indexOf('{o')<0)return t;
+  let c=others;
+  if(s.pair!=='any'){if(!gs[me])return null;c=c.filter(p=>gs[p]&&gs[p]!==gs[me]);}
+  if(!c.length)return null;
+  const o=rnd(c),og=gs[o];
+  return t.replace(/\{o\}/g,o).replace(/\{oh\}/g,og==='m'?'him':og==='f'?'her':'them').replace(/\{os\}/g,og==='m'?'his':og==='f'?'her':'their');
+}
+const fill=(list,key,s,pi)=>draw(s,key,list,t=>subst(t,s,pi))||'Tell the group something nobody here knows about you.';
+let lastWheel=0;
+function addPt(s,name,n){if(!n)return;s.scores=s.scores||{};s.scores[name]=(s.scores[name]||0)+n;}
+function board(s){const sc=s.scores||{};return h('ul',{class:'scores'},s.players.slice().sort((a,b)=>(sc[b]||0)-(sc[a]||0)).map(p=>h('li',null,h('span',null,p),h('span',null,sc[p]||0))));}
+const LOOK={bottle:['#3fe0c5','⟳'],wheel:['#ffe066','◔'],tod:['#ff6a5c','?!'],duel:['#ff9e7a','vs'],hotseat:['#ff5e8a','45'],never:['#f0b63a','5'],rather:['#4fc3f7','or'],likely:['#ff7ab8','☞'],lie:['#9ad1ff','2+1'],charades:['#b6e34a','60'],five:['#ff9838','5s'],imposter:['#b79bff','?'],dice:['#f5ecd6','⚄']};
 function confetti(n){
+  if(window.PL)PL.sfx('win');
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const c=document.getElementById('fx'),x=c&&c.getContext&&c.getContext('2d');if(!x)return;
   c.width=innerWidth;c.height=innerHeight;
@@ -363,7 +606,7 @@ bottle:{name:'Spin the Bottle',blurb:'Spin and see who the bottle picks.',min:2,
   const ring=h('div',{id:'ring'});
   s.players.forEach((p,i)=>{const a=(i/n)*2*Math.PI,e=h('span',{class:'nm'+(i===g.target?' hit'+(moved?' late':''):'')},p);e.style.left=(50+44*Math.sin(a))+'%';e.style.top=(50-44*Math.cos(a))+'%';ring.append(e);});
   const b=h('div',{id:'bottle'});
-  b.innerHTML='<svg viewBox="0 0 44 150" width="44" height="150" aria-hidden="true"><rect x="16" y="2" width="12" height="10" rx="2" fill="#f0b63a"/><path d="M17 12h10v26c0 10 11 14 11 30v70a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V68c0-16 11-20 11-30z" fill="#2f9c64" stroke="#f5ecd6" stroke-width="2"/><rect x="9" y="80" width="26" height="34" rx="3" fill="#f5ecd6"/><rect x="12" y="92" width="20" height="4" fill="#d0202f"/></svg>';
+  b.innerHTML='<svg viewBox="0 0 44 150" width="44" height="150" aria-hidden="true"><rect x="16" y="2" width="12" height="10" rx="2" fill="#f0b63a"/><path d="M17 12h10v26c0 10 11 14 11 30v70a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V68c0-16 11-20 11-30z" fill="#2f9c64" stroke="#f5ecd6" stroke-width="2"/><rect x="9" y="80" width="26" height="34" rx="3" fill="#f5ecd6"/><rect x="12" y="92" width="20" height="4" fill="#8b3dff"/></svg>';
   b.style.transform='rotate('+lastAngle+'deg)';ring.append(b);
   const to=g.angle;lastAngle=to;
   if(moved&&g.target>=0)setTimeout(()=>confetti(60),3200);
@@ -374,56 +617,107 @@ bottle:{name:'Spin the Bottle',blurb:'Spin and see who the bottle picks.',min:2,
     h('div',{class:'row'+(moved?' late':'')},btn('Truth or dare for '+who,'gold',()=>act(s=>{s.game='tod';s.g={p:g.target,kind:null,text:null};}))));}
   else out.push(h('p',{class:'hint'},'Sit in the order shown, then spin.'));
   return out;}},
+wheel:{name:'Lucky Wheel',blurb:'Spin for a truth, a dare or a twist.',min:2,lv:1,init:()=>({p:0,angle:0,seg:-1,title:null,text:null}),
+ view(g,s){
+  const n=WHEEL.length,moved=g.angle!==lastWheel,who=P(s,g.p),cols=['#ff6a5c','#f0b63a','#3fe0c5','#b79bff','#4fc3f7','#ff7ab8','#b6e34a','#ff9838'];
+  const wh=h('div',{id:'wheel'});
+  wh.style.background='conic-gradient('+WHEEL.map((_,i)=>cols[i%cols.length]+' '+(i*360/n)+'deg '+((i+1)*360/n)+'deg').join(',')+')';
+  WHEEL.forEach((w,i)=>{const l=h('span',null,w);l.style.transform='rotate('+((i+.5)*360/n)+'deg) translateY(calc(var(--r) * -1))';wh.append(l);});
+  wh.style.transform='rotate('+lastWheel+'deg)';
+  const to=g.angle;lastWheel=to;
+  if(moved)requestAnimationFrame(()=>requestAnimationFrame(()=>{wh.style.transform='rotate('+to+'deg)';}));
+  if(moved&&WHEEL[g.seg]==='Free pass')setTimeout(()=>confetti(70),3200);
+  const spin=()=>act(s=>{
+    const i=Math.floor(Math.random()*n),lv=L(s),me=P(s,s.g.p);
+    const T=()=>fill(TRUTH[lv],'truth-'+lv,s,s.g.p),D=()=>fill(dDeck(s)[lv],dKey(s),s,s.g.p),plain=()=>draw(s,dKey(s),dDeck(s)[lv],t=>t.indexOf('{')<0&&t)||'Do ten squats.';
+    s.g.seg=i;s.g.angle=s.g.angle-(s.g.angle%360)+1440+(360-(i+.5)*360/n);s.g.title=WHEEL[i];
+    const others=s.players.filter(p=>p!==me);
+    s.g.text={'Truth':T,'Dare':D,'Hot truth':()=>T()+'  The group may ask one follow-up.','Double dare':()=>D()+'  Then: '+D(),
+      'Free pass':()=>me+' is safe. Keep this pass for any prompt you refuse later.','Group dare':()=>groupDraw(s),
+      'Pick a victim':()=>me+' chooses who does this: '+plain(),'Duel':()=>me+' against '+rnd(others)+'. '+duelDraw(s)+'  Loser takes a dare.'}[WHEEL[i]]();
+  });
+  const out=[h('p',{class:'who'},who+', spin the wheel'),h('div',{id:'wheelWrap'},h('i',{id:'pin'},'▼'),wh),btn('Spin','go big',spin)];
+  if(g.seg>=0)out.push(h('div',{class:'cardp'+(moved?' late':'')},h('small',null,g.title),g.text),
+    h('div',{class:'row'+(moved?' late':'')},['Done  +1','Skipped'].map((t,k)=>btn(t,k?'':'gold',()=>act(s=>{addPt(s,who,k?0:1);s.g.p=(s.g.p+1)%s.players.length;s.g.seg=-1;s.g.text=s.g.title=null;})))));
+  out.push(lvlBar(s));
+  return out;}},
 tod:{name:'Truth or Dare',blurb:'Answer honestly or take the dare. Four levels.',min:2,lv:1,init:()=>({p:0,kind:null,text:null}),
  view(g,s){
-  const pick=k=>()=>act(s=>{const r=fill((k==='truth'?TRUTH:DARE)[L(s)],s,s.g.p,s.g.tpl);s.g.kind=k;s.g.tpl=r[0];s.g.text=r[1];});
+  const pick=k=>()=>act(s=>{const lv=L(s);s.g.kind=k;s.g.text=k==='truth'?fill(TRUTH[lv],'truth-'+lv,s,s.g.p):fill(dDeck(s)[lv],dKey(s),s,s.g.p);});
   const noG=adult(L(s))&&s.pair!=='any'&&s.players.some(p=>!(s.genders||{})[p]);
   return[h('p',{class:'who'},P(s,g.p)+', truth or dare?'),
-   g.text?h('div',{class:'cardp'},h('small',null,g.kind),g.text):h('p',{class:'hint'},'Choose one. Tap again for a different one.'),
+   g.text?h('div',{class:'cardp'},h('small',null,g.kind),g.text):h('p',{class:'hint'},'Choose one. Tap again to swap it for a different one.'),
    h('div',{class:'row'},btn('Truth','gold big',pick('truth')),btn('Dare','go big',pick('dare'))),
-   btn('Next player','',()=>act(s=>{s.g.p=(s.g.p+1)%s.players.length;s.g.kind=s.g.text=s.g.tpl=null;})),
+   (()=>{const who=P(s,g.p),pts=g.kind==='dare'?2:1,nx=n=>()=>{if(n)confetti(25);act(s=>{addPt(s,who,n);s.g.p=(s.g.p+1)%s.players.length;s.g.kind=s.g.text=null;});};
+     return g.text?h('div',{class:'row'},btn('Done  +'+pts,'gold',nx(pts)),btn('Passed','',nx(0))):btn('Skip to next player','',nx(0));})(),
+   h('p',{class:'hint'},'A truth answered scores 1. A dare done scores 2.'),
    lvlBar(s),
    adult(L(s))&&h('p',{class:'hint'},'Anyone can pass on any prompt. No pressure, no questions.'),
    noG&&btn('Mark each player as man or woman to unlock partner dares','',()=>openOv('playersOv'))];}},
-never:{name:'Never Have I Ever',blurb:'Put a finger down if you have done it.',min:2,lv:1,init:s=>({text:rnd(NEVERL[L(s)])}),
+duel:{name:'Duel',blurb:'Two players go head to head. Loser takes a dare.',min:2,init:()=>({a:-1,b:-1,text:null,score:{}}),
+ view(g,s){
+  const next=()=>act(s=>{const n=s.players.length,a=Math.floor(Math.random()*n);let b;do{b=Math.floor(Math.random()*n);}while(b===a);s.g.a=a;s.g.b=b;s.g.text=duelDraw(s);s.g.done=null;});
+  const score=board(s);
+  if(g.a<0||g.a>=s.players.length||g.b>=s.players.length)return[h('p',{class:'hint'},'The game picks two players and a challenge. The winner scores a point. The loser takes a dare from Truth or Dare.'),btn('Draw a duel','go big',next),score,farBtn(s)];
+  const A=P(s,g.a),B=P(s,g.b),win=w=>()=>{confetti(50);act(s=>{addPt(s,w,1);s.g.done=w;});};
+  return[h('p',{class:'who'},A+'  vs  '+B),h('div',{class:'cardp'},h('small',null,'Challenge'),g.text),
+   g.done?h('p',{class:'who'},g.done+' wins. '+(g.done===A?B:A)+' takes a dare.'):h('div',{class:'row'},btn(A+' wins','gold big',win(A)),btn(B+' wins','go big',win(B))),
+   btn(g.done?'Next duel':'Different duel',g.done?'go big':'',next),score,farBtn(s)];}},
+hotseat:{name:'Hot Seat',blurb:'45 seconds of rapid-fire questions. No skipping.',min:2,lv:1,init:()=>({p:0,endsAt:0,text:null,n:0}),
+ view(g,s){
+  const who=P(s,g.p),q=s=>{const lv=L(s);s.g.text=fill(TRUTH[lv],'truth-'+lv,s,s.g.p);};
+  if(!g.endsAt)return[h('p',{class:'who'},who+' is in the hot seat'),h('p',{class:'hint'},'45 seconds. Answer fast and honestly. Every answer scores a point; refusing ends your turn.'),
+    btn('Start the clock','go big',()=>act(s=>{s.g.endsAt=Date.now()+45000;s.g.n=0;q(s);})),lvlBar(s)];
+  if(g.endsAt>Date.now())return[h('div',{class:'timer','data-ends':g.endsAt},Math.ceil((g.endsAt-Date.now())/1000)),h('div',{class:'cardp'},h('small',null,who+', answer'),g.text),
+    h('div',{class:'row'},btn('Answered  ('+g.n+')','gold big',()=>act(s=>{s.g.n++;q(s);})),btn('Refused','big',()=>act(s=>{s.g.endsAt=Date.now()-1;})))];
+  return[h('p',{class:'who'},who+' answered '+g.n+' and scores '+g.n),board(s),btn('Next player','go big',()=>act(s=>{addPt(s,who,g.n);s.g.p=(s.g.p+1)%s.players.length;s.g.endsAt=0;s.g.text=null;s.g.n=0;})),lvlBar(s)];}},
+never:{name:'Never Have I Ever',blurb:'Put a finger down if you have done it.',min:2,lv:1,re:1,init:s=>({text:draw(s,'never-'+L(s),NEVERL[L(s)])}),
  view(g,s){return[h('p',{class:'hint'},'Everyone starts with five fingers up. Done it? Put one down. Last hand standing wins.'),
-   h('div',{class:'cardp'},h('small',null,'Never have I ever'),g.text),btn('Next one','go big',()=>act(s=>{s.g.text=rnd(NEVERL[L(s)],s.g.text);})),lvlBar(s)];}},
-rather:{name:'Would You Rather',blurb:'Two choices. Everyone votes.',min:1,lv:1,init:s=>({pair:clone(rnd(RATHERL[L(s)])),votes:{}}),
+   h('div',{class:'cardp'},h('small',null,'Never have I ever'),g.text),btn('Next one','go big',()=>act(s=>{s.g.text=draw(s,'never-'+L(s),NEVERL[L(s)]);})),lvlBar(s)];}},
+rather:{name:'Would You Rather',blurb:'Two choices. Everyone votes.',min:1,lv:1,re:1,init:s=>({pair:clone(draw(s,'rather-'+L(s),RATHERL[L(s)])),votes:{}}),
  view(g,s){
   const v=Object.values(g.votes||{}),ca=v.filter(x=>x==='a').length,cb=v.length-ca;
   const vote=k=>()=>act(s=>{s.g.votes=s.g.votes||{};s.g.votes[room?(myName||'guest'):'v'+Object.keys(s.g.votes).length]=k;});
   return[h('p',{class:'who'},'Would you rather…'),
    btn(g.pair[0]+(v.length?'  ('+ca+')':''),'gold big',vote('a')),h('p',{class:'hint'},'or'),btn(g.pair[1]+(v.length?'  ('+cb+')':''),'go big',vote('b')),
    h('p',{class:'hint'},room?'Each phone gets one vote.':'Pass the phone. Each person taps a choice.'),
-   btn('Next question','',()=>act(s=>{const list=RATHERL[L(s)];let p;do{p=rnd(list);}while(list.length>1&&p[0]===s.g.pair[0]);s.g.pair=clone(p);s.g.votes={};})),lvlBar(s)];}},
-likely:{name:'Most Likely To',blurb:'Count to three and point.',min:3,lv:1,init:s=>({text:rnd(LIKELYL[L(s)])}),
+   btn('Next question','',()=>act(s=>{s.g.pair=clone(draw(s,'rather-'+L(s),RATHERL[L(s)]));s.g.votes={};})),lvlBar(s)];}},
+likely:{name:'Most Likely To',blurb:'Count to three and point.',min:3,lv:1,re:1,init:s=>({text:draw(s,'likely-'+L(s),LIKELYL[L(s)])}),
  view(g,s){return[h('p',{class:'hint'},'Read it out, count to three, and everyone points at one person. Most fingers takes the blame.'),
-   h('div',{class:'cardp'},h('small',null,'Who is most likely to'),g.text+'?'),btn('Next one','go big',()=>act(s=>{s.g.text=rnd(LIKELYL[L(s)],s.g.text);})),lvlBar(s)];}},
+   h('div',{class:'cardp'},h('small',null,'Who is most likely to'),g.text+'?'),btn('Next one','go big',()=>act(s=>{s.g.text=draw(s,'likely-'+L(s),LIKELYL[L(s)]);})),lvlBar(s)];}},
+lie:{name:'Two Truths and a Lie',blurb:'Say three things. The group hunts the lie.',min:3,init:s=>({p:0,topic:draw(s,'lie',LIETOPICS),votes:{},show:false}),
+ view(g,s){
+  const who=P(s,g.p),v=Object.values(g.votes||{}),c=k=>v.filter(x=>x===k).length;
+  const vote=k=>()=>act(s=>{s.g.votes=s.g.votes||{};s.g.votes[room?(myName||'guest'):'v'+Object.keys(s.g.votes).length]=k;});
+  return[h('p',{class:'who'},who+', tell us three things'),h('div',{class:'cardp'},h('small',null,'Two true, one false, all about'),g.topic),
+   h('p',{class:'hint'},'Everyone else votes for the statement they think is the lie. '+who+' scores for every person fooled.'),
+   h('div',{class:'row'},['1','2','3'].map(k=>btn('Lie is '+k+(v.length?'  ('+c(k)+')':''),k==='2'?'go big':'gold big',vote(k)))),
+   btn('Next player','',()=>act(s=>{s.g.p=(s.g.p+1)%s.players.length;s.g.topic=draw(s,'lie',LIETOPICS);s.g.votes={};}))];}},
 charades:{name:'Charades',blurb:'Act it out, no talking. 60 seconds.',min:2,init:()=>({p:0,word:null,endsAt:0,pts:0,score:{}}),
  view(g,s){
   const actor=P(s,g.p),running=g.endsAt>Date.now(),out=[];
-  const score=()=>h('ul',{class:'scores'},s.players.map(p=>h('li',null,h('span',null,p),h('span',null,(g.score||{})[p]||0))));
+  const score=()=>board(s);
   if(!g.endsAt){out.push(h('p',{class:'who'},actor+' acts'),h('p',{class:'hint'},'No talking, no pointing at objects. Everyone else guesses.'),
-    btn('Start 60 seconds','go big',()=>{peek=false;act(s=>{s.g.word=rnd(CHARADES);s.g.endsAt=Date.now()+60000;s.g.pts=0;});}),score());}
+    btn('Start 60 seconds','go big',()=>{peek=false;act(s=>{s.g.word=draw(s,'charades',CHARADES);s.g.endsAt=Date.now()+60000;s.g.pts=0;});}),score());}
   else if(running){
     const mine=!room||meIdx()===((g.p%s.players.length));
     out.push(h('div',{class:'timer','data-ends':g.endsAt},Math.ceil((g.endsAt-Date.now())/1000)));
     if(mine)out.push(peek?h('div',{class:'cardp'},h('small',null,'Act this'),g.word):h('div',{class:'cardp secret'},'Only '+actor+' looks'),
       btn(peek?'Hide word':'Show word','',()=>{peek=!peek;render();}));
     else out.push(h('p',{class:'who'},actor+' is acting. Shout your guesses.'));
-    out.push(h('div',{class:'row'},btn('Got it  ('+g.pts+')','gold big',()=>{confetti(25);act(s=>{s.g.pts++;s.g.word=rnd(CHARADES,s.g.word);});}),btn('Skip','big',()=>act(s=>{s.g.word=rnd(CHARADES,s.g.word);}))));}
+    out.push(h('div',{class:'row'},btn('Got it  ('+g.pts+')','gold big',()=>{confetti(25);act(s=>{s.g.pts++;s.g.word=draw(s,'charades',CHARADES);});}),btn('Skip','big',()=>act(s=>{s.g.word=draw(s,'charades',CHARADES);}))));}
   else{out.push(h('p',{class:'who'},'Time! '+actor+' got '+g.pts),
-    btn('Next actor','go big',()=>{peek=false;act(s=>{s.g.score=s.g.score||{};s.g.score[actor]=(s.g.score[actor]||0)+s.g.pts;s.g.p=(s.g.p+1)%s.players.length;s.g.endsAt=0;s.g.pts=0;});}),score());}
+    btn('Next actor','go big',()=>{peek=false;act(s=>{addPt(s,actor,s.g.pts);s.g.p=(s.g.p+1)%s.players.length;s.g.endsAt=0;s.g.pts=0;});}),score());}
   return out;}},
 five:{name:'Five Second Rule',blurb:'Name three things before time runs out.',min:2,init:()=>({p:0,text:null,endsAt:0}),
  view(g,s){
-  const who=P(s,g.p),next=btn('Next player','go big',()=>act(s=>{s.g.p=(s.g.p+1)%s.players.length;s.g.text=null;s.g.endsAt=0;}));
-  if(!g.endsAt)return[h('p',{class:'who'},who+', ready?'),h('p',{class:'hint'},'You get five seconds to name three.'),btn('Go','go big',()=>act(s=>{s.g.text=rnd(FIVE);s.g.endsAt=Date.now()+5000;}))];
+  const who=P(s,g.p),nx=pt=>()=>{if(pt)confetti(30);act(s=>{addPt(s,who,pt);s.g.p=(s.g.p+1)%s.players.length;s.g.text=null;s.g.endsAt=0;});},next=h('div',{class:'row'},btn('Made it  +1','gold big',nx(1)),btn('Too slow','big',nx(0)));
+  if(!g.endsAt)return[h('p',{class:'who'},who+', ready?'),h('p',{class:'hint'},'You get five seconds to name three.'),btn('Go','go big',()=>act(s=>{s.g.text=draw(s,'five',FIVE);s.g.endsAt=Date.now()+5000;}))];
   if(g.endsAt>Date.now())return[h('div',{class:'cardp'},h('small',null,who+', name three'),g.text),h('div',{class:'timer','data-ends':g.endsAt},Math.ceil((g.endsAt-Date.now())/1000))];
   return[h('div',{class:'cardp'},h('small',null,'Name three'),g.text),h('p',{class:'who'},'Time! Did '+who+' make it?'),next];}},
 imposter:{name:'Imposter',blurb:'Everyone knows the secret word except one.',min:3,init:()=>({phase:'idle'}),
  view(g,s){
-  const startB=t=>btn(t,'go big',()=>{peek=false;act(s=>{const cat=rnd(Object.keys(SECRET));s.g={phase:'deal',cat,word:rnd(SECRET[cat]),imp:Math.floor(Math.random()*s.players.length),seen:0};});});
+  const startB=t=>btn(t,'go big',()=>{peek=false;act(s=>{const cat=rnd(Object.keys(SECRET));s.g={phase:'deal',cat,word:draw(s,'secret-'+cat,SECRET[cat]),imp:Math.floor(Math.random()*s.players.length),seen:0};});});
   const secret=i=>i===g.imp?h('div',{class:'cardp'},h('small',null,'You are the imposter'),'Category: '+g.cat+'. Bluff.'):h('div',{class:'cardp'},h('small',null,g.cat),g.word);
   if(g.phase==='idle')return[h('p',{class:'hint'},'Each player sees the secret word, except the imposter, who only sees the category. Take turns saying one word about it, then vote on who is faking.'),startB('Deal the secret')];
   if(g.phase==='deal'){
@@ -442,6 +736,243 @@ dice:{name:'Dice and Coin',blurb:'Roll dice or flip a coin to settle anything.',
    h('div',{class:'coin'},g.coin),btn('Flip the coin','big',()=>act(s=>{s.g.coin=Math.random()<.5?'Heads':'Tails';s.g.flips=(s.g.flips||0)+1;}))];}}
 };
 
+
+// ---------- Board and puzzle helpers ----------
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const ALL8=[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+let bsel=-1;
+const seatOk=(g,side)=>!room||!g.seats||!g.seats[side]||g.seats[side]===myName;
+const sideName=(g,key,labels)=>(g.seats||{})[key]||labels[key];
+// Who is playing which side. In a room each phone claims a side; on one phone, tap to cycle through the players.
+function seatRow(g,sides){
+  if(!room&&!state.players.length)return h('p',{class:'hint'},'Add players to put names on each side and send the loser a personal dare.');
+  return h('div',{class:'row'},sides.map(x=>{const who=(g.seats||{})[x[0]];
+    return btn(x[1]+': '+(who||(room?'tap to play':'tap to pick')),who&&(!room||who===myName)?'on gold':'',()=>act(s=>{
+      const st=s.g.seats=s.g.seats||{};
+      if(room){if(st[x[0]]===myName)delete st[x[0]];else if(!st[x[0]])st[x[0]]=myName;}
+      else{const opts=s.players,k=opts.indexOf(st[x[0]]);if(k+1<opts.length)st[x[0]]=opts[k+1];else delete st[x[0]];}
+    }));}));
+}
+// Called when a two-player game is won: point for the winner, dare for the loser.
+function setDare(s){const lv=L(s),pi=s.players.indexOf(s.g.loser);
+  s.g.dare=pi>=0?fill(dDeck(s)[lv],dKey(s),s,pi):(draw(s,dKey(s),dDeck(s)[lv],t=>t.indexOf('{')<0&&t)||'Do ten squats.');}
+function finish(s,win,lose,labels){
+  const wn=(s.g.seats||{})[win];if(wn&&s.players.indexOf(wn)>=0)addPt(s,wn,1);
+  s.g.loser=sideName(s.g,lose,labels);setDare(s);
+}
+function dareBox(g,s){
+  if(!g.dare)return[];
+  if(adult(L(s))&&!adultOk)return[h('div',{class:'cardp secret'},h('small',null,'18+ dare for '+g.loser),'Confirm you are 18 or older to see it.'),
+    btn('I am 18 or older','go',()=>{adultOk=true;store('michezo-adult','1');render();}),lvlBar(s)];
+  return[h('div',{class:'cardp'},h('small',null,'Dare for the loser: '+g.loser),g.dare),btn('Different dare','',()=>act(s=>setDare(s))),lvlBar(s)];
+}
+const newGame=id=>btn('New game','gold',()=>{bsel=-1;act(s=>{const seats=s.g.seats;s.g=GAMES[id].init(s);s.g.seats=seats||{};});});
+
+// ----- Checkers (draughts): 1 = red man, 2 = white man, 3 = red king, 4 = white king -----
+const ckOwn=v=>v?(v%2?1:2):0;
+function ckNew(){const b=Array(64).fill(0);for(let i=0;i<64;i++){const r=i>>3,c=i&7;if((r+c)%2){if(r<3)b[i]=2;else if(r>4)b[i]=1;}}return{b,t:1,must:-1,win:0,seats:{}};}
+function ckFrom(b,i){
+  const v=b[i],r=i>>3,c=i&7,js=[],st=[];
+  for(const d of(v>2?[[-1,-1],[-1,1],[1,-1],[1,1]]:v===1?[[-1,-1],[-1,1]]:[[1,-1],[1,1]])){
+    const r1=r+d[0],c1=c+d[1];if(r1<0||r1>7||c1<0||c1>7)continue;const m=r1*8+c1;
+    if(!b[m])st.push({to:m,over:-1});
+    else if(ckOwn(b[m])!==ckOwn(v)){const r2=r1+d[0],c2=c1+d[1];if(r2>=0&&r2<=7&&c2>=0&&c2<=7&&!b[r2*8+c2])js.push({to:r2*8+c2,over:m});}
+  }
+  return{js,st};
+}
+function ckMoves(g){ // captures are compulsory
+  const out={},list=g.must>=0?[g.must]:g.b.map((v,i)=>ckOwn(v)===g.t?i:-1).filter(i=>i>=0);let any=false;
+  for(const i of list){const j=ckFrom(g.b,i).js;if(j.length){out[i]=j;any=true;}}
+  if(any||g.must>=0)return out;
+  for(const i of list){const m=ckFrom(g.b,i).st;if(m.length)out[i]=m;}
+  return out;
+}
+function ckApply(s,from,mv){
+  const g=s.g,b=g.b;let v=b[from],crowned=false;b[from]=0;
+  if(v===1&&(mv.to>>3)===0){v=3;crowned=true;}if(v===2&&(mv.to>>3)===7){v=4;crowned=true;}
+  b[mv.to]=v;g.must=-1;
+  if(mv.over>=0){b[mv.over]=0;if(!crowned&&ckFrom(b,mv.to).js.length){g.must=mv.to;return;}}
+  g.t=3-g.t;
+  if(!Object.keys(ckMoves(g)).length){g.win=3-g.t;finish(s,g.win,g.t,{1:'Red',2:'White'});}
+}
+// ----- Reversi -----
+function rvFlips(b,i,p){
+  if(b[i])return[];const r=i>>3,c=i&7,out=[];
+  for(const d of ALL8){const line=[];let rr=r+d[0],cc=c+d[1];
+    while(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===3-p){line.push(rr*8+cc);rr+=d[0];cc+=d[1];}
+    if(line.length&&rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===p)out.push(...line);}
+  return out;
+}
+const rvAny=(b,p)=>b.some((v,i)=>!v&&rvFlips(b,i,p).length>0);
+function rvApply(s,i){
+  const g=s.g,b=g.b,fl=rvFlips(b,i,g.t);if(!fl.length)return;
+  b[i]=g.t;fl.forEach(k=>{b[k]=g.t;});g.note='';
+  const nx=3-g.t;
+  if(rvAny(b,nx))g.t=nx;
+  else if(rvAny(b,g.t))g.note=(nx===1?'Black':'White')+' has no move and passes.';
+  else{const a=b.filter(v=>v===1).length,c=b.filter(v=>v===2).length;g.win=a===c?3:a>c?1:2;if(g.win<3)finish(s,g.win,3-g.win,{1:'Black',2:'White'});}
+}
+// ----- Four in a Row / Tic Tac Toe / Five in a Row -----
+function c4Win(b){
+  for(let r=0;r<6;r++)for(let c=0;c<7;c++){const v=b[r*7+c];if(!v)continue;
+    for(const d of[[0,1],[1,0],[1,1],[1,-1]]){const cells=[];for(let k=0;k<4;k++){const rr=r+d[0]*k,cc=c+d[1]*k;if(rr>5||cc<0||cc>6||b[rr*7+cc]!==v)break;cells.push(rr*7+cc);}if(cells.length===4)return cells;}}
+  return null;
+}
+const TTL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const GN=11;
+function gmWin(b,i){const v=b[i],r=Math.floor(i/GN),c=i%GN;
+  for(const d of[[0,1],[1,0],[1,1],[1,-1]]){const cells=[i];
+    for(const sgn of[1,-1]){let rr=r+d[0]*sgn,cc=c+d[1]*sgn;while(rr>=0&&rr<GN&&cc>=0&&cc<GN&&b[rr*GN+cc]===v){cells.push(rr*GN+cc);rr+=d[0]*sgn;cc+=d[1]*sgn;}}
+    if(cells.length>=5)return cells;}
+  return null;}
+// ----- Dots and Boxes (4 by 4 boxes) -----
+function dbApply(s,kind,idx){
+  const g=s.g;if(g[kind][idx])return;g[kind][idx]=g.t;let got=false;
+  for(let k=0;k<16;k++){const r=k>>2,c=k&3;if(!g.bx[k]&&g.hl[r*4+c]&&g.hl[(r+1)*4+c]&&g.vl[r*5+c]&&g.vl[r*5+c+1]){g.bx[k]=g.t;got=true;}}
+  if(!got)g.t=3-g.t;
+  if(g.bx.indexOf(0)<0){const a=g.bx.filter(v=>v===1).length;g.win=a===8?3:a>8?1:2;if(g.win<3)finish(s,g.win,3-g.win,{1:'Red',2:'Blue'});}
+}
+// ----- Mancala (Kalah rules): pits 0-5 and store 6 belong to the bottom player, 7-12 and store 13 to the top -----
+function mnApply(s,i){
+  const g=s.g,p=g.p,store=g.t===1?6:13,opp=g.t===1?13:6,own=k=>g.t===1?k<6:(k>6&&k<13);
+  let n=p[i],k=i;if(!n||!own(i))return;p[i]=0;
+  while(n){k=(k+1)%14;if(k===opp)continue;p[k]++;n--;}
+  if(k!==store){if(own(k)&&p[k]===1&&p[12-k]>0){p[store]+=p[12-k]+1;p[12-k]=0;p[k]=0;}g.t=3-g.t;}
+  const a=p.slice(0,6).reduce((x,y)=>x+y,0),b=p.slice(7,13).reduce((x,y)=>x+y,0);
+  if(!a||!b){p[6]+=a;p[13]+=b;for(let q=0;q<13;q++)if(q!==6)p[q]=0;g.win=p[6]===p[13]?3:p[6]>p[13]?1:2;if(g.win<3)finish(s,g.win,3-g.win,{1:'Bottom',2:'Top'});}
+}
+// ----- 2048 -----
+function g48Spawn(g){const e=[];g.b.forEach((v,i)=>{if(!v)e.push(i);});if(e.length)g.b[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4;}
+function g48New(){const g={b:Array(16).fill(0),score:0,over:false};g48Spawn(g);g48Spawn(g);return g;}
+function g48Can(b){for(let i=0;i<16;i++){if(!b[i])return true;if(i%4<3&&b[i]===b[i+1])return true;if(i<12&&b[i]===b[i+4])return true;}return false;}
+function g48Move(g,dir){ // 0 left, 1 right, 2 up, 3 down
+  const b=g.b.slice();let moved=false,pts=0;
+  for(let k=0;k<4;k++){
+    const idx=[0,1,2,3].map(i=>dir<2?k*4+i:i*4+k);if(dir===1||dir===3)idx.reverse();
+    const a=idx.map(i=>b[i]).filter(x=>x);for(let i=0;i<a.length-1;i++)if(a[i]===a[i+1]){a[i]*=2;pts+=a[i];a.splice(i+1,1);}
+    while(a.length<4)a.push(0);idx.forEach((i,j)=>{if(b[i]!==a[j])moved=true;b[i]=a[j];});
+  }
+  if(!moved)return false;g.b=b;g.score+=pts;g48Spawn(g);g.over=!g48Can(g.b);return true;
+}
+const g48Go=d=>{if(state.game==='g2048'&&!state.g.over)act(s=>{g48Move(s.g,d);});};
+document.addEventListener('keydown',e=>{const d={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3}[e.key];if(d!==undefined&&state.game==='g2048'){e.preventDefault();g48Go(d);}});
+// ----- Slide puzzle / Memory / Scramble -----
+function slideNew(){const b=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];let e=15;
+  for(let k=0;k<220;k++){const n=[e-4,e+4,e%4?e-1:-1,e%4<3?e+1:-1].filter(x=>x>=0&&x<16),t=n[Math.floor(Math.random()*n.length)];b[e]=b[t];b[t]=0;e=t;}
+  return{b,moves:0};}
+const MEM=['🦁','🐘','🦒','🦓','🦩','🥭','☕','🥁'];
+const WORDS=[['CHAPATI','Food'],['MANDAZI','Food'],['SAMOSA','Food'],['GITHERI','Food'],['PILAU','Food'],['SUKUMA','Food'],['MUTURA','Food'],['MATOKE','Food'],
+['NAIROBI','Place'],['MOMBASA','Place'],['KISUMU','Place'],['NAKURU','Place'],['ELDORET','Place'],['KILIFI','Place'],['TURKANA','Place'],['AMBOSELI','Place'],['MACHAKOS','Place'],['NAIVASHA','Place'],
+['GIRAFFE','Animal'],['ELEPHANT','Animal'],['FLAMINGO','Animal'],['CHEETAH','Animal'],['LEOPARD','Animal'],['BUFFALO','Animal'],['WARTHOG','Animal'],['OSTRICH','Animal'],
+['MATATU','Thing'],['SUFURIA','Thing'],['KIONDO','Thing'],['KITENGE','Thing'],['SHILLING','Thing'],['JEMBE','Thing'],['BAOBAB','Thing'],['PANGA','Thing'],
+['HARAMBEE','Word'],['SAFARI','Word'],['MARATHON','Word'],['UHURU','Word'],['JAMBO','Word'],['RAFIKI','Word']];
+function scrNew(s,n){const it=draw(s,'scramble',WORDS);let sc;do{sc=shuf(it[0].split('')).join('');}while(sc===it[0]);return{w:it[0],hint:it[1],scr:sc,n:n||0,shown:false};}
+const turnMsg=(g,labels,verb)=>g.win===3?'A draw. Nobody takes the dare':g.win?sideName(g,g.win,labels)+' wins':sideName(g,g.t,labels)+' '+verb;
+
+const BOARD_GAMES={
+ttt:{name:'Tic Tac Toe',blurb:'Three in a row. Loser takes a dare.',cat:'board',pl:'2 players',min:0,init:()=>({b:Array(9).fill(''),t:'X',win:'',line:null,seats:{}}),
+ view(g,s){
+  const tap=i=>()=>{if(g.win||g.b[i])return;if(!seatOk(g,g.t))return toast('It is '+g.seats[g.t]+"'s turn.");
+    act(s=>{const b=s.g.b,t=s.g.t,o=t==='X'?'O':'X';b[i]=t;const ln=TTL.find(l=>l.every(k=>b[k]===t));s.g.line=ln||null;s.g.win=ln?t:(b.indexOf('')<0?'draw':'');
+      if(ln)finish(s,t,o,{X:'X',O:'O'});else if(!s.g.win)s.g.t=o;});
+    if(state.g.win==='X'||state.g.win==='O')confetti(70);};
+  const bd=h('div',{id:'ttt'});g.b.forEach((v,i)=>bd.append(h('button',{class:'tc'+(v?' '+v:'')+(g.line&&g.line.indexOf(i)>=0?' hl':''),'aria-label':'Square '+(i+1)+(v?' '+v:''),onclick:tap(i)},v)));
+  const L2={X:'X',O:'O'};
+  return[h('p',{class:'who'},g.win==='draw'?'A draw. Nobody takes the dare':g.win?sideName(g,g.win,L2)+' wins':sideName(g,g.t,L2)+' to play'),bd,...dareBox(g,s),seatRow(g,[['X','X'],['O','O']]),newGame('ttt')];}},
+checkers:{name:'Checkers',blurb:'Jump and capture. Reach the far row to crown a king.',cat:'board',pl:'2 players',min:0,init:()=>ckNew(),
+ view(g,s){
+  const flip=room&&g.seats&&g.seats[2]===myName,moves=g.win?{}:ckMoves(g),sel=g.must>=0?g.must:bsel,targets=(moves[sel]||[]),L2={1:'Red',2:'White'};
+  const tap=i=>()=>{if(g.win)return;if(!seatOk(g,g.t))return toast('It is '+g.seats[g.t]+"'s move.");
+    const mv=targets.find(m=>m.to===i);
+    if(mv){const from=sel;act(s=>ckApply(s,from,mv));bsel=state.g.must;if(state.g.win)confetti(100);return;}
+    bsel=moves[i]?i:-1;render();};
+  const bd=h('div',{class:'bd8'});
+  for(let k=0;k<64;k++){const i=flip?63-k:k,v=g.b[i],dark=((i>>3)+(i&7))%2;
+    const c=h('button',{class:'cq'+(dark?' dk':'')+(i===sel?' sel':'')+(targets.some(m=>m.to===i)?' tg':'')+(moves[i]&&i!==sel?' can':''),'aria-label':'Row '+((i>>3)+1)+' column '+((i&7)+1)+(v?(ckOwn(v)===1?' red':' white')+(v>2?' king':''):''),onclick:tap(i)});
+    if(v)c.append(h('span',{class:'pc '+(ckOwn(v)===1?'a':'b')},v>2?'K':''));bd.append(c);}
+  return[h('p',{class:'who'},turnMsg(g,L2,g.must>=0?'must jump again':'to move')),bd,...dareBox(g,s),
+   h('p',{class:'hint'},'Captures are compulsory. Kings (marked K) move both ways.'),seatRow(g,[[1,'Red'],[2,'White']]),newGame('checkers')];}},
+c4:{name:'Four in a Row',blurb:'Drop discs. First to line up four wins.',cat:'board',pl:'2 players',min:0,init:()=>({b:Array(42).fill(0),t:1,win:0,line:null,seats:{}}),
+ view(g,s){
+  const L2={1:'Red',2:'Yellow'};
+  const drop=c=>()=>{if(g.win)return;if(!seatOk(g,g.t))return toast('It is '+g.seats[g.t]+"'s turn.");
+    act(s=>{const b=s.g.b;for(let r=5;r>=0;r--)if(!b[r*7+c]){b[r*7+c]=s.g.t;const w=c4Win(b);s.g.line=w;s.g.win=w?s.g.t:(b.indexOf(0)<0?3:0);
+      if(w)finish(s,s.g.t,3-s.g.t,L2);else if(!s.g.win)s.g.t=3-s.g.t;return;}});
+    if(state.g.win===1||state.g.win===2)confetti(90);};
+  const bd=h('div',{id:'c4'});g.b.forEach((v,i)=>bd.append(h('button',{class:'c4c p'+v+(g.line&&g.line.indexOf(i)>=0?' hl':''),'aria-label':'Column '+(i%7+1),onclick:drop(i%7)})));
+  return[h('p',{class:'who'},turnMsg(g,L2,'to drop')),bd,...dareBox(g,s),seatRow(g,[[1,'Red'],[2,'Yellow']]),newGame('c4')];}},
+reversi:{name:'Reversi',blurb:'Trap their discs between yours to flip them.',cat:'board',pl:'2 players',min:0,init:()=>{const b=Array(64).fill(0);b[27]=2;b[28]=1;b[35]=1;b[36]=2;return{b,t:1,win:0,note:'',seats:{}};},
+ view(g,s){
+  const L2={1:'Black',2:'White'},cnt=v=>g.b.filter(x=>x===v).length;
+  const tap=i=>()=>{if(g.win)return;if(!seatOk(g,g.t))return toast('It is '+g.seats[g.t]+"'s move.");if(!rvFlips(g.b,i,g.t).length)return;act(s=>rvApply(s,i));if(state.g.win===1||state.g.win===2)confetti(100);};
+  const bd=h('div',{class:'bd8 rv'});
+  g.b.forEach((v,i)=>{const c=h('button',{class:'cq'+(!g.win&&!v&&rvFlips(g.b,i,g.t).length?' tg':''),'aria-label':'Row '+((i>>3)+1)+' column '+((i&7)+1)+(v?(v===1?' black':' white'):''),onclick:tap(i)});if(v)c.append(h('span',{class:'pc '+(v===1?'k':'b')}));bd.append(c);});
+  return[h('p',{class:'who'},turnMsg(g,L2,'to move')),h('p',{class:'hint'},'Black '+cnt(1)+'  ·  White '+cnt(2)+(g.note?'  ·  '+g.note:'')),bd,...dareBox(g,s),seatRow(g,[[1,'Black'],[2,'White']]),newGame('reversi')];}},
+dots:{name:'Dots and Boxes',blurb:'Draw lines. Close a box to claim it and go again.',cat:'board',pl:'2 players',min:0,init:()=>({hl:Array(20).fill(0),vl:Array(20).fill(0),bx:Array(16).fill(0),t:1,win:0,seats:{}}),
+ view(g,s){
+  const L2={1:'Red',2:'Blue'},cnt=v=>g.bx.filter(x=>x===v).length;
+  const line=(kind,idx)=>()=>{if(g.win||g[kind][idx])return;if(!seatOk(g,g.t))return toast('It is '+g.seats[g.t]+"'s turn.");act(s=>dbApply(s,kind,idx));if(state.g.win===1||state.g.win===2)confetti(100);};
+  const bd=h('div',{id:'dots'});
+  for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+    if(r%2===0&&c%2===0)bd.append(h('i',{class:'dot'}));
+    else if(r%2===0){const k=(r/2)*4+(c-1)/2;bd.append(h('button',{class:'ln o'+g.hl[k],'aria-label':'Line',onclick:line('hl',k)}));}
+    else if(c%2===0){const k=((r-1)/2)*5+c/2;bd.append(h('button',{class:'ln o'+g.vl[k],'aria-label':'Line',onclick:line('vl',k)}));}
+    else{const o=g.bx[((r-1)/2)*4+(c-1)/2];bd.append(h('div',{class:'bx o'+o},o?(o===1?'R':'B'):''));}}
+  return[h('p',{class:'who'},turnMsg(g,L2,'to draw')),h('p',{class:'hint'},'Red '+cnt(1)+'  ·  Blue '+cnt(2)),bd,...dareBox(g,s),seatRow(g,[[1,'Red'],[2,'Blue']]),newGame('dots')];}},
+mancala:{name:'Mancala',blurb:'Sow seeds round the board. Biggest store wins.',cat:'board',pl:'2 players',min:0,init:()=>({p:[4,4,4,4,4,4,0,4,4,4,4,4,4,0],t:1,win:0,seats:{}}),
+ view(g,s){
+  const L2={1:'Bottom',2:'Top'};
+  const sow=i=>()=>{if(g.win||!g.p[i])return;if(!seatOk(g,g.t))return toast('It is '+g.seats[g.t]+"'s turn.");act(s=>mnApply(s,i));if(state.g.win===1||state.g.win===2)confetti(100);};
+  const pit=(i,mine)=>h('button',{class:'pit'+(mine&&!g.win&&g.p[i]?' live':''),disabled:!mine||g.win||!g.p[i],'aria-label':'Pit with '+g.p[i]+' seeds',onclick:sow(i)},g.p[i]);
+  const bd=h('div',{id:'mnc'},h('div',{class:'sto top'},h('small',null,'Top'),g.p[13]),[12,11,10,9,8,7].map(i=>pit(i,g.t===2)),h('div',{class:'sto bot'},h('small',null,'Bottom'),g.p[6]),[0,1,2,3,4,5].map(i=>pit(i,g.t===1)));
+  return[h('p',{class:'who'},turnMsg(g,L2,'to sow')),bd,...dareBox(g,s),
+   h('p',{class:'hint'},'Tap one of your pits to sow its seeds anticlockwise. Finish in your store for another turn. Finish in your own empty pit to capture the seeds opposite.'),seatRow(g,[[1,'Bottom'],[2,'Top']]),newGame('mancala')];}},
+gomoku:{name:'Five in a Row',blurb:'Place stones in turn. Five in a line wins.',cat:'board',pl:'2 players',min:0,init:()=>({b:Array(GN*GN).fill(0),t:1,win:0,line:null,seats:{}}),
+ view(g,s){
+  const L2={1:'Black',2:'White'};
+  const tap=i=>()=>{if(g.win||g.b[i])return;if(!seatOk(g,g.t))return toast('It is '+g.seats[g.t]+"'s move.");
+    act(s=>{const b=s.g.b;b[i]=s.g.t;const w=gmWin(b,i);s.g.line=w;s.g.win=w?s.g.t:(b.indexOf(0)<0?3:0);if(w)finish(s,s.g.t,3-s.g.t,L2);else if(!s.g.win)s.g.t=3-s.g.t;});
+    if(state.g.win===1||state.g.win===2)confetti(100);};
+  const bd=h('div',{id:'gmk'});g.b.forEach((v,i)=>{const c=h('button',{class:'gq'+(g.line&&g.line.indexOf(i)>=0?' hl':''),'aria-label':'Point '+(i+1)+(v?(v===1?' black':' white'):''),onclick:tap(i)});if(v)c.append(h('span',{class:'pc '+(v===1?'k':'b')}));bd.append(c);});
+  return[h('p',{class:'who'},turnMsg(g,L2,'to place')),bd,...dareBox(g,s),seatRow(g,[[1,'Black'],[2,'White']]),newGame('gomoku')];}},
+memory:{name:'Memory Match',blurb:'Flip two cards. Pairs score a point and another go.',cat:'board',pl:'1 or more players',min:0,init:()=>({cards:shuf(MEM.concat(MEM)),open:[],found:[],p:0,flips:0}),
+ view(g,s){
+  const done=g.found.length===g.cards.length,who=s.players.length?P(s,g.p):null;
+  const tap=i=>()=>{act(s=>{const G=s.g;if(G.found.indexOf(i)>=0||G.open.indexOf(i)>=0)return;if(G.open.length===2){G.open=[];G.p++;return;}
+    G.open.push(i);G.flips++;if(G.open.length===2&&G.cards[G.open[0]]===G.cards[G.open[1]]){G.found.push(G.open[0],G.open[1]);G.open=[];if(s.players.length)addPt(s,P(s,G.p),1);}});
+    if(state.g.found.length===state.g.cards.length)confetti(100);};
+  const bd=h('div',{id:'mem'});g.cards.forEach((c,i)=>{const up=g.found.indexOf(i)>=0||g.open.indexOf(i)>=0;bd.append(h('button',{class:'mc'+(up?' up':'')+(g.found.indexOf(i)>=0?' ok':''),'aria-label':up?c:'Hidden card',onclick:tap(i)},up?c:''));});
+  return[h('p',{class:'who'},done?'All pairs found in '+g.flips+' flips':g.open.length===2?'No match. Tap any card to continue':(who?who+"'s turn":'Find the pairs')),bd,
+   s.players.length?h('p',{class:'hint'},'Each pair adds a point on the Scores board.'):null,btn('New game','gold',()=>act(s=>{s.g=GAMES.memory.init();}))];}},
+g2048:{name:'2048',blurb:'Swipe to merge tiles. Reach 2048.',cat:'board',pl:'Solo',min:0,init:()=>g48New(),
+ view(g){
+  const bd=h('div',{id:'g48'});
+  g.b.forEach(v=>{const t=h('div',{class:'t48'},v||'');if(v){const n=Math.log2(v);t.style.background='hsl('+(48-n*9)+' 85% '+Math.max(38,72-n*3)+'%)';t.style.fontSize=v>999?'20px':v>99?'24px':'28px';}bd.append(t);});
+  let sx=0,sy=0;bd.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;};
+  bd.ontouchend=e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;g48Go(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3));};
+  return[h('p',{class:'who'},g.over?'No moves left. Score '+g.score:'Score '+g.score),bd,
+   h('div',{class:'row'},btn('←','big',()=>g48Go(0)),btn('↑','big',()=>g48Go(2)),btn('↓','big',()=>g48Go(3)),btn('→','big',()=>g48Go(1))),
+   btn('New game','gold',()=>act(s=>{s.g=g48New();}))];}},
+slide:{name:'Slide Puzzle',blurb:'Put the tiles in order from 1 to 15.',cat:'board',pl:'Solo',min:0,init:()=>slideNew(),
+ view(g){
+  const solved=g.b.every((v,i)=>v===(i+1)%16),e=g.b.indexOf(0);
+  const tap=i=>()=>{if(solved)return;const adj=(Math.abs(i-e)===4)||(Math.abs(i-e)===1&&(i>>2)===(e>>2));if(!adj)return;act(s=>{s.g.b[e]=s.g.b[i];s.g.b[i]=0;s.g.moves++;});
+    if(state.g.b.every((v,k)=>v===(k+1)%16))confetti(100);};
+  const bd=h('div',{id:'sld'});g.b.forEach((v,i)=>bd.append(v?h('button',{class:'st'+(v===i+1?' ok':''),onclick:tap(i)},v):h('div',{class:'st gap'})));
+  return[h('p',{class:'who'},solved?'Solved in '+g.moves+' moves':'Moves '+g.moves),bd,btn('Shuffle again','gold',()=>act(s=>{s.g=slideNew();}))];}},
+scramble:{name:'Word Scramble',blurb:'Unscramble Kenyan words against your friends.',cat:'board',pl:'1 or more players',min:0,init:s=>scrNew(s,0),
+ view(g){
+  const check=()=>{const v=($('scrIn').value||'').trim().toUpperCase().replace(/\s/g,'');if(!v)return;
+    if(v===g.w){confetti(50);act(s=>{if(room&&s.players.indexOf(myName)>=0)addPt(s,myName,1);s.g=scrNew(s,g.n+1);});}else toast('Not it. Try again.');};
+  const inp=h('input',{id:'scrIn',maxlength:'12',placeholder:'Your answer','aria-label':'Your answer',autocomplete:'off',autocapitalize:'characters'});inp.onkeydown=e=>{if(e.key==='Enter')check();};
+  return[h('div',{class:'cardp'},h('small',null,g.hint+' · solved '+g.n),h('span',{class:'scr'},g.shown?g.w:g.scr)),
+   g.shown?null:h('div',{class:'row'},inp,btn('Check','go',check)),
+   h('div',{class:'row'},g.shown?null:btn('Show answer','',()=>act(s=>{s.g.shown=true;})),btn('Next word','gold',()=>act(s=>{s.g=scrNew(s,g.n);}))),
+   room?h('p',{class:'hint'},'In a room, the first phone to solve it scores a point.'):null];}}
+};
+Object.assign(GAMES,BOARD_GAMES);
+Object.assign(LOOK,{ttt:['#4fc3f7','XO'],checkers:['#ff6a5c','◉'],c4:['#ffd23f','●●'],reversi:['#7ee0a1','◐'],dots:['#9ad1ff','∷'],mancala:['#e8b07a','••'],gomoku:['#e8d5a3','5'],memory:['#b79bff','??'],g2048:['#f0b63a','2ⁿ'],slide:['#3fe0c5','15'],scramble:['#ff7ab8','abc']});
+
 // ---------- Render ----------
 function render(){
   const G=state.game&&GAMES[state.game];
@@ -456,61 +987,111 @@ function render(){
       ?[h('p',{class:'who'},'Add '+need+' more player'+(need>1?'s':'')),h('p',{class:'hint'},G.name+' needs at least '+G.min+'.'),btn('Add players','gold big',()=>openOv('playersOv'))]
       :(G.lv&&adult(L(state))&&!adultOk)
       ?[h('div',{class:'cardp secret'},h('small',null,'18+ level'),'This game is set to '+(L(state)==='spicy'?'Spicy':'Flirty')+'. Adults only.'),
-        btn('I am 18 or older','go big',()=>{adultOk=true;store('michezo-adult','1');render();}),btn('Switch to Family','gold big',()=>act(s=>{s.level='family';s.g=G.init(s);}))]
+        btn('I am 18 or older','go big',()=>{adultOk=true;store('michezo-adult','1');render();}),btn('Switch to Family','gold big',()=>act(s=>{s.level='family';if(G.re)s.g=G.init(s);else if(s.game==='tod')s.g.kind=s.g.text=null;}))]
       :G.view(state.g||{},state)).filter(Boolean));
   }
   const gs=state.genders||{},setG=(p,v)=>()=>act(s=>{s.genders=s.genders||{};if(s.genders[p]===v)delete s.genders[p];else s.genders[p]=v;});
-  const ul=$('plist');ul.replaceChildren(...state.players.map((p,i)=>h('li',null,h('span',null,p+(room&&p===myName?' (you)':'')),
+  const ul=$('plist');ul.replaceChildren(...state.players.map((p,i)=>h('li',null,window.PL?PL.avNode((state.av||{})[p],28):null,h('span',null,p+(room&&p===myName?' (you)':'')),
     h('button',{class:'gb'+(gs[p]==='m'?' on':''),onclick:setG(p,'m'),'aria-label':p+' is a man','aria-pressed':gs[p]==='m'},'M'),
     h('button',{class:'gb'+(gs[p]==='f'?' on':''),onclick:setG(p,'f'),'aria-label':p+' is a woman','aria-pressed':gs[p]==='f'},'F'),
-    btn('✕','',()=>act(s=>{const n=s.players.splice(i,1)[0];if(s.genders)delete s.genders[n];})))));
+    btn('✕','',()=>act(s=>{const n=s.players.splice(i,1)[0];if(s.genders)delete s.genders[n];if(s.scores)delete s.scores[n];})))));
   $('pairRow').replaceChildren(btn('Men with women',state.pair!=='any'?'on':'',()=>act(s=>{s.pair='opp';})),btn('Anyone with anyone',state.pair==='any'?'on':'',()=>act(s=>{s.pair='any';})));
   if(!state.players.length)ul.append(h('li',null,h('span',{class:'note'},'No players yet.')));
+  const sc=state.scores||{},order=state.players.slice().sort((a,b)=>(sc[b]||0)-(sc[a]||0)),best=order.length?(sc[order[0]]||0):0;
+  $('slist').replaceChildren(...order.map(p=>h('li',{class:best>0&&(sc[p]||0)===best?'top':''},h('span',null,p),btn('−','',()=>act(s=>{addPt(s,p,-1);})),h('b',null,sc[p]||0),btn('+','',()=>act(s=>{addPt(s,p,1);})))));
+  if(!order.length)$('slist').append(h('li',null,h('span',{class:'note'},'Add players first.')));
+  $('scoresBtn').textContent=best>0?'Scores ★'+best:'Scores';
   $('rHome').style.display=db&&!room?'flex':'none';$('rIn').style.display=room?'flex':'none';$('rNo').style.display=db?'none':'';
   $('rBig').textContent=room||'';
+  if(window.PL)PL.afterRender();
 }
 setInterval(()=>{document.querySelectorAll('[data-ends]').forEach(e=>{const left=Math.max(0,Math.ceil((+e.dataset.ends-Date.now())/1000));if(e.textContent!==String(left))e.textContent=left;e.classList.toggle('hot',left<=3);if(left===0)render();});},200);
 
 const openOv=id=>{render();$(id).classList.add('on');},shut=id=>$(id).classList.remove('on');
 $('playersBtn').onclick=()=>openOv('playersOv');$('playersX').onclick=()=>shut('playersOv');
-$('roomBtn').onclick=()=>openOv('roomOv');$('roomX').onclick=()=>shut('roomOv');
+$('roomBtn').onclick=()=>openOv('roomOv');
+$('scoresBtn').onclick=()=>openOv('scoresOv');$('scoresX').onclick=()=>shut('scoresOv');
+$('sreset').onclick=()=>act(s=>{s.scores={};});$('roomX').onclick=()=>shut('roomOv');
 $('ageYes').onclick=()=>{adultOk=true;store('michezo-adult','1');shut('ageOv');if(pendingLevel)setLevel(pendingLevel);pendingLevel=null;};
 $('ageNo').onclick=()=>{pendingLevel=null;shut('ageOv');};
 $('back').onclick=()=>act(s=>{s.game=null;s.g={};});
 function addPlayer(){const v=$('pname').value.trim().slice(0,14);if(!v)return;if(state.players.includes(v))return toast('That name is already in.');if(state.players.length>=12)return toast('Twelve players is the limit.');act(s=>{s.players.push(v);});$('pname').value='';$('pname').focus();}
 $('padd').onclick=addPlayer;$('pname').onkeydown=e=>{if(e.key==='Enter')addPlayer();};
-Object.keys(GAMES).forEach(id=>{const G=GAMES[id];
-  $('tiles').append(h('button',{class:'tile',style:'--acc:'+LOOK[id][0]+';--i:'+(Object.keys(GAMES).indexOf(id)+1),onclick:()=>{peek=false;act(s=>{s.game=id;s.g=G.init(s);});}},h('i',{class:'ic'},LOOK[id][1]),h('div',null,h('b',null,G.name),h('span',null,G.blurb),h('small',null,G.min>1?G.min+' or more players':'Any number'))));});
+function openGame(id){peek=false;bsel=-1;act(s=>{s.game=id;s.g=GAMES[id].init(s);});}
+
+const chatRef=()=>ref,chatName=()=>myName||'Player';
+// ---------- Chat (stored under the room or table in Firestore) ----------
+let chatUnsub=null,chatMsgs=[],chatReady=false;
+function renderChat(){
+  const on=!!chatRef(),log=document.getElementById('clog');
+  document.getElementById('cNo').style.display=on?'none':'';
+  document.getElementById('cmsg').disabled=document.getElementById('csend').disabled=!on;
+  log.replaceChildren(...chatMsgs.map(m=>{const e=document.createElement('div');e.className='msg'+(m.n===chatName()?' me':'');
+    const b=document.createElement('b');b.textContent=String(m.n||'Player').slice(0,14);const s=document.createElement('span');s.textContent=String(m.m||'').slice(0,200);e.append(b,s);return e;}));
+  log.scrollTop=log.scrollHeight;
+}
+function stopChat(){if(chatUnsub)chatUnsub();chatUnsub=null;chatMsgs=[];chatReady=false;}
+function watchChat(){
+  stopChat();const r=chatRef();if(!r)return;
+  chatUnsub=r.collection('chat').orderBy('t').limitToLast(60).onSnapshot(q=>{
+    const prev=chatMsgs.length?chatMsgs[chatMsgs.length-1].t:0;
+    chatMsgs=q.docs.map(d=>d.data());
+    const last=chatMsgs[chatMsgs.length-1];
+    if(chatReady&&last&&last.t>prev&&last.n!==chatName()&&!document.getElementById('chatOv').classList.contains('on')){
+      document.getElementById('chatBtn').classList.add('new');toast(String(last.n).slice(0,14)+': '+String(last.m).slice(0,60));}
+    chatReady=true;renderChat();
+  },()=>{});
+}
+function sendChat(t){t=String(t||'').trim().slice(0,200);const r=chatRef();if(!t||!r)return;
+  r.collection('chat').add({n:chatName(),m:t,t:Date.now()}).catch(()=>toast('Message not sent. Check your connection.'));}
+['😂','🔥','👏','😳','Liar!','Do it!'].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>sendChat(q);document.getElementById('cquick').append(b);});
+document.getElementById('csend').onclick=()=>{const i=document.getElementById('cmsg');sendChat(i.value);i.value='';};
+document.getElementById('cmsg').onkeydown=e=>{if(e.key==='Enter')document.getElementById('csend').onclick();};
+document.getElementById('chatBtn').onclick=()=>{document.getElementById('chatBtn').classList.remove('new');renderChat();document.getElementById('chatOv').classList.add('on');};
+document.getElementById('chatX').onclick=()=>document.getElementById('chatOv').classList.remove('on');
 
 // ---------- Rooms (Firebase) ----------
+function why(e,what){
+  const c=(e&&e.code)||'';
+  if(c==='permission-denied')return'Firebase blocked it: the Firestore rules are not published yet.';
+  if(c==='not-found'&&what==='join')return'No '+(typeof GAMES==='undefined'?'table':'room')+' with that code.';
+  if(c==='not-found'||c==='failed-precondition')return'Firebase says the Firestore database is not set up yet.';
+  if(c==='unavailable')return'Cannot reach Firebase. Check your internet.';
+  return'Could not '+what+' ('+(c||(e&&e.message)||'unknown error')+').';
+}
+
 function nameOk(){myName=$('myname').value.trim().slice(0,14);if(!myName){toast('Enter your name first.');return false;}store('michezo-name',myName);return true;}
 function enter(code){
-  if(unsub)unsub();room=code;ref=db.doc('tables/PARTY-'+code);store('michezo-room',code);
+  if(unsub)unsub();room=code;ref=db.doc('tables/PARTY-'+code);store('michezo-room',code);watchChat();
   unsub=ref.onSnapshot(snap=>{if(!snap.exists)return;const d=snap.data();if((d.rev||0)<(state.rev||0))return;
-    if(d.game!==state.game)peek=false;state={players:d.players||[],genders:d.genders||{},pair:d.pair||'opp',level:d.level||'family',game:d.game||null,g:d.g||{},rev:d.rev||0};render();},()=>toast('Lost the connection to the room.'));
+    if(d.game!==state.game)peek=false;state={players:d.players||[],genders:d.genders||{},pair:d.pair||'opp',level:d.level||'family',far:!!d.far,used:d.used||{},scores:d.scores||{},meta:d.meta||{},av:d.av||{},game:d.game||null,g:d.g||{},rev:d.rev||0};render();},()=>toast('Lost the connection to the room.'));
   render();
 }
 $('rcreate').onclick=async()=>{
   if(!nameOk())return;
   const code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
   const players=state.players.includes(myName)?state.players:state.players.concat(myName);
-  try{await db.doc('tables/PARTY-'+code).set({kind:'party',players,genders:state.genders,pair:state.pair,level:state.level,game:state.game,g:state.g,rev:state.rev+1});enter(code);}
-  catch(e){toast('Could not create the room. Check your connection.');}
+  const meta={owner:myName,public:!!$('rpublic').checked,partner:(window.PL&&PL.partnerName())||null,title:$('rtitle').value.trim().slice(0,30)},av=Object.assign({},state.av||{});
+  if(window.PL&&PL.avatar())av[myName]=PL.avatar();
+  if(meta.public&&adult(L(state)))state.level='family';
+  try{await db.doc('tables/PARTY-'+code).set({kind:'party',public:meta.public,partner:meta.partner,at:Date.now(),meta,av,players,genders:state.genders,pair:state.pair,level:state.level,far:!!state.far,used:state.used||{},scores:state.scores||{},game:state.game,g:state.g,rev:state.rev+1});enter(code);}
+  catch(e){toast(why(e,'create the room'));}
 };
 $('rjoin').onclick=async()=>{
   if(!nameOk())return;
   const code=$('rcode').value.toUpperCase().replace(/[^A-Z]/g,'');
   if(code.length!==4)return toast('Enter the 4-letter room code.');
   try{const F=firebase.firestore.FieldValue;
-    await db.doc('tables/PARTY-'+code).update({players:F.arrayUnion(myName),rev:F.increment(1)});state.rev=0;enter(code);shut('roomOv');}
-  catch(e){toast('No room with that code.');}
+    const up={players:F.arrayUnion(myName),rev:F.increment(1)};if(window.PL&&PL.avatar()&&/^[a-z0-9_]+$/.test(myName))up['av.'+myName]=PL.avatar();
+    await db.doc('tables/PARTY-'+code).update(up);state.rev=0;enter(code);shut('roomOv');}
+  catch(e){toast(why(e,'join'));}
 };
 $('rinvite').onclick=()=>{const u=location.origin+location.pathname+'?r='+room;navigator.clipboard.writeText(u).then(()=>toast('Invite link copied.')).catch(()=>toast('Share this code: '+room));};
-$('rleave').onclick=()=>{if(unsub)unsub();unsub=ref=room=null;store('michezo-room','');render();};
+$('rleave').onclick=()=>{if(unsub)unsub();unsub=ref=room=null;stopChat();renderChat();store('michezo-room','');render();};
 
 (function boot(){
   try{state.players=JSON.parse(store('michezo-players')||'[]').filter(x=>typeof x==='string').slice(0,12);}catch(e){}
-  try{const st=JSON.parse(store('michezo-set')||'{}');if(st.genders&&typeof st.genders==='object')state.genders=st.genders;if(st.pair==='any')state.pair='any';if(LEVELS.some(x=>x[0]===st.level))state.level=st.level;}catch(e){}
+  try{const st=JSON.parse(store('michezo-set')||'{}');if(st.genders&&typeof st.genders==='object')state.genders=st.genders;if(st.pair==='any')state.pair='any';if(st.far)state.far=true;if(LEVELS.some(x=>x[0]===st.level))state.level=st.level;if(st.deckV===2&&st.used&&typeof st.used==='object')state.used=st.used;if(st.scores&&typeof st.scores==='object')state.scores=st.scores;}catch(e){}
   adultOk=store('michezo-adult')==='1';
   myName=store('michezo-name')||'';$('myname').value=myName;
   try{if(FIREBASE_CONFIG.apiKey&&window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();}}catch(e){}
@@ -520,5 +1101,8 @@ $('rleave').onclick=()=>{if(unsub)unsub();unsub=ref=room=null;store('michezo-roo
   else{const last=store('michezo-room');if(db&&myName&&/^[A-Z]{4}$/.test(last||''))enter(last);}
 })();
 </script>
+<script src="games-extra.js"></script>
+<script src="ludo.js"></script>
+<script src="platform.js"></script>
 </body>
 </html>

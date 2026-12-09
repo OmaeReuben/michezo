@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kadi Kenyan Poker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* One committed world: a kibanda card table. Bottle-green felt, shuka-red accent, matatu sign lettering. */
-:root{--felt:#0e3b2c;--felt2:#0a2c21;--ink:#10160f;--cream:#f5ecd6;--red:#d0202f;--gold:#f0b63a;--mute:#9fc2ae;
+/* One committed world: a kibanda card table. Royal purple felt, violet accent, matatu sign lettering. */
+:root{--felt:#2b1458;--felt2:#1a0b3a;--ink:#120826;--cream:#f5ecd6;--red:#8b3dff;--suit:#d0202f;--gold:#f0b63a;--mute:#c9b8ef;
 --disp:"Bowlby One","Arial Black",Impact,sans-serif;--body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
@@ -22,7 +22,7 @@ button:disabled{opacity:.4;cursor:default}
 body{animation:drift 40s linear infinite}
 @keyframes drift{to{background-position:240px 240px,0 0}}
 @keyframes glow{to{box-shadow:0 0 0 5px rgba(240,182,58,.35)}}
-@keyframes glowr{to{box-shadow:0 0 0 5px rgba(208,32,47,.45)}}
+@keyframes glowr{to{box-shadow:0 0 0 5px rgba(139,61,255,.45)}}
 @keyframes drop{from{transform:translateY(-46px) rotate(-10deg) scale(1.18);opacity:.2}}
 @keyframes popin{from{opacity:0;transform:scale(.7) rotate(-4deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -30,6 +30,7 @@ button{transition:transform .1s,filter .15s,background-color .2s}
 button:hover{filter:brightness(1.14)}
 button:active{transform:scale(.95)}
 </style>
+<link rel="stylesheet" href="platform.css">
 </head>
 <body>
 
@@ -43,7 +44,8 @@ button:active{transform:scale(.95)}
 <header class="bar">
   <h1>KADI<span>Kenyan poker</span></h1>
   <div class="sp"></div>
-  <a href="index.html" style="color:var(--cream);font-weight:700;font-size:14px;padding:8px 6px">All games</a>
+  <a href="index.html" style="color:var(--cream);font-weight:700;font-size:14px;padding:8px 4px">Games</a>
+  <button id="chatBtn" style="display:none">Chat</button>
   <button id="rulesBtn">Rules</button>
   <button id="tableBtn">Table</button>
 </header>
@@ -54,9 +56,10 @@ button:active{transform:scale(.95)}
 .opp.turn{border-color:var(--gold);background:rgba(240,182,58,.14)}
 .opp .n{font-weight:700;font-size:13px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
 .opp .c{font-size:12px;color:var(--mute)}
-.mini{width:22px;height:31px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--red) 0 4px,#8f1420 4px 8px);border:2px solid var(--cream);flex:none}
+.mini{width:22px;height:31px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--red) 0 4px,#5a1fb3 4px 8px);border:2px solid var(--cream);flex:none}
 .tag{font:400 10px var(--disp);background:var(--red);color:#fff;padding:2px 6px;border-radius:6px;letter-spacing:.5px}
 </style>
+<button id="onlineCta" class="go" style="margin:8px 16px 0;padding:9px 12px;font-size:13px">You are playing the computer. Tap to play friends online</button>
 <section id="opps" aria-label="Other players"></section>
 
 <style>
@@ -68,7 +71,7 @@ button:active{transform:scale(.95)}
 .chip.ask.r{color:var(--red)}
 #piles{display:flex;gap:22px;align-items:center}
 .card{width:58px;height:84px;border-radius:8px;background:var(--cream);color:var(--ink);position:relative;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.25);user-select:none;border:0;padding:0;display:block}
-.card.red{color:var(--red)}
+.card.red{color:var(--suit)}
 .card .cr{position:absolute;top:5px;left:6px;font:400 17px/1 var(--disp);text-align:center}
 .card .cr i{display:block;font:normal 13px/1.1 var(--body)}
 .card .cs{position:absolute;right:6px;bottom:2px;font-size:30px;line-height:1}
@@ -76,12 +79,12 @@ button:active{transform:scale(.95)}
 .card.big{width:86px;height:124px;border-radius:11px}
 .card.big .cr{font-size:25px;top:8px;left:9px}.card.big .cr i{font-size:18px}
 .card.big .cs{font-size:50px;right:8px;bottom:4px}.card.big .cj{font-size:12px;bottom:48px}
-.card.back{background:repeating-linear-gradient(45deg,var(--red) 0 7px,#8f1420 7px 14px);border:4px solid var(--cream)}
+.card.back{background:repeating-linear-gradient(45deg,var(--red) 0 7px,#5a1fb3 7px 14px);border:4px solid var(--cream)}
 #deck{position:relative;cursor:pointer}
 #deck b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 20px var(--disp);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.5)}
 #log{font-size:13px;color:var(--mute);text-align:center;min-height:38px;max-width:36ch}
 #log b{color:var(--cream);display:block;font-weight:700}
-#over{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,44,33,.94);text-align:center;padding:16px}
+#over{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(26,11,58,.95);text-align:center;padding:16px}
 #over.on{display:flex}
 #over h2{font:400 30px/1.1 var(--disp);color:var(--gold);text-wrap:balance}
 .go{background:var(--red);color:#fff}
@@ -128,6 +131,14 @@ button:active{transform:scale(.95)}
 <style>
 .opp{transition:background-color .25s,border-color .25s}
 .opp.turn{animation:glow .9s infinite alternate}
+.bar{gap:6px}.bar button{padding:8px 9px}
+#clog{flex:1;min-height:150px;max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+.msg{align-self:flex-start;max-width:85%;background:rgba(245,236,214,.1);border-radius:12px;padding:6px 10px;font-size:14px;overflow-wrap:anywhere}
+.msg b{display:block;font-size:11px;color:var(--gold);letter-spacing:.5px}
+.msg.me{align-self:flex-end;background:var(--red);color:#fff}.msg.me b{color:#e6d9ff}
+#cquick button{padding:8px 4px;font-size:14px}
+#chatBtn.new{background:var(--gold);color:var(--ink)}
+
 .card.pop{animation:drop .32s cubic-bezier(.2,1.4,.4,1)}
 #hand .card{animation:rise .25s both}
 #hand .card:not(.st):not(.no):hover{transform:translateY(-7px)}
@@ -164,6 +175,15 @@ input{font:700 15px var(--body);padding:10px 12px;border-radius:10px;border:2px 
 </style>
 <div class="ov" id="suitOv"><div class="sheet"><h2>Ask for a suit</h2><div class="row suits">
   <button data-s="S" aria-label="Spades">♠</button><button data-s="H" class="r" aria-label="Hearts">♥</button><button data-s="D" class="r" aria-label="Diamonds">♦</button><button data-s="C" aria-label="Clubs">♣</button></div></div></div>
+
+<div class="ov" id="chatOv"><div class="sheet">
+  <h2>Chat</h2>
+  <div id="clog" aria-live="polite"></div>
+  <div class="row" id="cquick"></div>
+  <div class="row"><input id="cmsg" maxlength="200" placeholder="Message" aria-label="Message"><button id="csend" class="go" style="flex:0 0 auto">Send</button></div>
+  <p class="note" id="cNo">Chat works at an online table.</p>
+  <button id="chatX">Close</button>
+</div></div>
 
 <div class="ov" id="rulesOv"><div class="sheet">
   <h2>How to play</h2>
@@ -298,7 +318,7 @@ function applyPlay(S0,pi,seq,suit,kadi){
   if(kadi&&!p.kadi&&p.hand.length)say(S,p.name+': Niko kadi!');
   p.kadi=!!kadi;
   S.rev=(S.rev||0)+1;
-  if(!p.hand.length){S.status='over';S.winner=pi;say(S,p.name+' is out of cards and wins.');return S;}
+  if(!p.hand.length){S.status='over';S.winner=pi;S.wins=S.wins||{};S.wins[p.id]=(S.wins[p.id]||0)+1;say(S,p.name+' is out of cards and wins.');return S;}
   if(!again)advance(S,1+skip);
   return S;
 }
@@ -350,6 +370,7 @@ function botStep(S){
 <script>
 // ---------- Page ----------
 function confetti(n){
+  if(window.PL)PL.sfx('win');
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const c=document.getElementById('fx'),x=c&&c.getContext&&c.getContext('2d');if(!x)return;
   c.width=innerWidth;c.height=innerHeight;
@@ -409,7 +430,7 @@ function render(){
       const p=S.players[i],d=document.createElement('div');d.className='opp'+(S.status==='playing'&&S.turn===i?' turn':'');
       const m=document.createElement('div');m.className='mini';
       const t=document.createElement('div');const nm=document.createElement('div');nm.className='n';nm.textContent=p.name;
-      const c=document.createElement('div');c.className='c';c.textContent=(p.hand?p.hand.length:0)+' cards';
+      const c=document.createElement('div');c.className='c';c.textContent=(p.hand?p.hand.length:0)+' cards'+((S.wins||{})[p.id]?' · won '+S.wins[p.id]:'');
       t.append(nm,c);d.append(m,t);
       if(p.kadi){const g=document.createElement('span');g.className='tag';g.textContent='KADI';d.append(g);}
       opps.append(d);
@@ -432,7 +453,7 @@ function render(){
   if(over){
     if(S.winner===me&&fxRev!==S.rev){fxRev=S.rev;confetti(150);}
     $('overT').textContent=S.winner===me?'Umeshinda! You win':S.players[S.winner].name+' wins';
-    $('overS').textContent=S.winner===me?'Clean finish.':'Better luck on the next deal.';
+    $('overS').textContent='Games won:  '+S.players.map(p=>p.name+' '+((S.wins||{})[p.id]||0)).join('  ·  ');
     $('again').style.display=(mode==='solo'||isHost())?'':'none';
   }
   // my hand
@@ -465,6 +486,7 @@ function render(){
   $('pick').disabled=!turn;$('pick').textContent='Pick '+(playing&&S.penalty>0?S.penalty:1);
   $('kadi').disabled=!turn;$('kadi').classList.toggle('on',kadiOn);$('kadi').setAttribute('aria-pressed',kadiOn);
   $('deck').disabled=!turn;
+  $('chatBtn').style.display=mode==='online'?'':'none';$('onlineCta').style.display=mode==='solo'?'':'none';
   renderTable();
 }
 function tapCard(c){
@@ -489,14 +511,45 @@ $('kadi').onclick=()=>{kadiOn=!kadiOn;render();if(kadiOn)toast('Niko Kadi will b
 document.querySelectorAll('#suitOv [data-s]').forEach(b=>b.onclick=()=>{
   $('suitOv').classList.remove('on');if(myTurn()&&staged.length)commit(applyPlay(S,meIdx(),staged,b.dataset.s,kadiOn));});
 $('again').onclick=()=>{
-  if(mode==='solo')return commit(deal({rev:S.rev},S.players,S.winner||0));
-  if(isHost())commit(deal({code:S.code,host:S.host,rev:S.rev},S.players,S.winner||0));
+  if(mode==='solo')return commit(deal({rev:S.rev,wins:S.wins||{}},S.players,S.winner||0));
+  if(isHost())commit(deal({code:S.code,host:S.host,rev:S.rev,wins:S.wins||{}},S.players,S.winner||0));
 };
+
+const chatRef=()=>tref,chatName=()=>{const i=meIdx();return i>=0?S.players[i].name:'Watcher';};
+// ---------- Chat (stored under the room or table in Firestore) ----------
+let chatUnsub=null,chatMsgs=[],chatReady=false;
+function renderChat(){
+  const on=!!chatRef(),log=document.getElementById('clog');
+  document.getElementById('cNo').style.display=on?'none':'';
+  document.getElementById('cmsg').disabled=document.getElementById('csend').disabled=!on;
+  log.replaceChildren(...chatMsgs.map(m=>{const e=document.createElement('div');e.className='msg'+(m.n===chatName()?' me':'');
+    const b=document.createElement('b');b.textContent=String(m.n||'Player').slice(0,14);const s=document.createElement('span');s.textContent=String(m.m||'').slice(0,200);e.append(b,s);return e;}));
+  log.scrollTop=log.scrollHeight;
+}
+function stopChat(){if(chatUnsub)chatUnsub();chatUnsub=null;chatMsgs=[];chatReady=false;}
+function watchChat(){
+  stopChat();const r=chatRef();if(!r)return;
+  chatUnsub=r.collection('chat').orderBy('t').limitToLast(60).onSnapshot(q=>{
+    const prev=chatMsgs.length?chatMsgs[chatMsgs.length-1].t:0;
+    chatMsgs=q.docs.map(d=>d.data());
+    const last=chatMsgs[chatMsgs.length-1];
+    if(chatReady&&last&&last.t>prev&&last.n!==chatName()&&!document.getElementById('chatOv').classList.contains('on')){
+      document.getElementById('chatBtn').classList.add('new');toast(String(last.n).slice(0,14)+': '+String(last.m).slice(0,60));}
+    chatReady=true;renderChat();
+  },()=>{});
+}
+function sendChat(t){t=String(t||'').trim().slice(0,200);const r=chatRef();if(!t||!r)return;
+  r.collection('chat').add({n:chatName(),m:t,t:Date.now()}).catch(()=>toast('Message not sent. Check your connection.'));}
+['😂','🔥','👏','😳','Liar!','Do it!'].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>sendChat(q);document.getElementById('cquick').append(b);});
+document.getElementById('csend').onclick=()=>{const i=document.getElementById('cmsg');sendChat(i.value);i.value='';};
+document.getElementById('cmsg').onkeydown=e=>{if(e.key==='Enter')document.getElementById('csend').onclick();};
+document.getElementById('chatBtn').onclick=()=>{document.getElementById('chatBtn').classList.remove('new');renderChat();document.getElementById('chatOv').classList.add('on');};
+document.getElementById('chatX').onclick=()=>document.getElementById('chatOv').classList.remove('on');
 
 // ---------- Overlays ----------
 const open=id=>$(id).classList.add('on'),shut=id=>$(id).classList.remove('on');
 $('rulesBtn').onclick=()=>open('rulesOv');$('rulesX').onclick=()=>shut('rulesOv');
-$('tableBtn').onclick=()=>{renderTable();open('tableOv');};$('tableX').onclick=()=>shut('tableOv');
+$('tableBtn').onclick=$('onlineCta').onclick=()=>{renderTable();open('tableOv');};$('tableX').onclick=()=>shut('tableOv');
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{soloN=+b.dataset.n;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));});
 $('solo').onclick=()=>{startSolo(soloN);shut('tableOv');};
 
@@ -517,10 +570,19 @@ function renderTable(){
   $('lobbyNote').textContent=lobby?(host?'Share the code. Start when everyone has joined (2 to 6 players).':'Waiting for the host to start.'):'Game in progress.';
 }
 let capsDone=false;
+function why(e,what){
+  const c=(e&&e.code)||'';
+  if(c==='permission-denied')return'Firebase blocked it: the Firestore rules are not published yet.';
+  if(c==='not-found'&&what==='join')return'No '+(typeof GAMES==='undefined'?'table':'room')+' with that code.';
+  if(c==='not-found'||c==='failed-precondition')return'Firebase says the Firestore database is not set up yet.';
+  if(c==='unavailable')return'Cannot reach Firebase. Check your internet.';
+  return'Could not '+what+' ('+(c||(e&&e.message)||'unknown error')+').';
+}
+
 function nick(){const v=($('nick').value||'').trim().slice(0,14)||'Player';try{localStorage.setItem('kadi-nick',v);}catch(e){}return v;}
 function enter(code){
   leaveOnline(true);mode='online';S=null;lastRev=-1;clearTimeout(botT);
-  tref=db.doc('tables/'+code);
+  tref=db.doc('tables/'+code);watchChat();
   try{localStorage.setItem('kadi-table',code);}catch(e){}
   unsubDoc=tref.onSnapshot(snap=>{
     if(!snap.exists)return;
@@ -542,14 +604,14 @@ function watchSeats(code){
   },()=>{});
 }
 function leaveOnline(quiet){
-  if(unsubDoc)unsubDoc();if(unsubSeats)unsubSeats();unsubDoc=unsubSeats=null;tref=null;
+  if(unsubDoc)unsubDoc();if(unsubSeats)unsubSeats();unsubDoc=unsubSeats=null;tref=null;stopChat();
   if(!quiet){try{localStorage.removeItem('kadi-table');}catch(e){}}
 }
 $('create').onclick=async()=>{
   const code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
   const body={status:'lobby',code,host:uid,players:[{id:uid,name:nick(),bot:false,hand:[],kadi:false}],rev:1,log:[]};
   try{await db.doc('tables/'+code).set(body);enter(code);}
-  catch(e){toast('Could not create the table. Check your connection and Firestore rules.');}
+  catch(e){toast(why(e,'create the table'));}
 };
 $('join').onclick=async()=>{
   const code=($('code').value||'').toUpperCase().replace(/[^A-Z]/g,'');
@@ -561,7 +623,7 @@ $('join').onclick=async()=>{
     if(!inIt&&d.status!=='lobby')toast('That game has started. You can watch.');
     else if(!inIt)await db.doc('tables/'+code+'/seats/'+uid).set({id:uid,name:nick()});
     enter(code);
-  }catch(e){toast('Could not join. Check your connection and try again.');}
+  }catch(e){toast(why(e,'join'));}
 };
 $('addBot').onclick=()=>{if(!isHost()||S.players.length>=6)return;const ns=clone(S),k=ns.players.filter(p=>p.bot).length;ns.players.push({id:'bot'+Date.now(),name:BOTS[k%BOTS.length],bot:true,hand:[],kadi:false});ns.rev++;commit(ns);};
 $('start').onclick=()=>{if(isHost()&&S.players.length>=2){commit(deal({code:S.code,host:S.host,rev:S.rev},S.players,0));shut('tableOv');}};
@@ -592,5 +654,6 @@ function start(data){
 }
 start({});
 </script>
+<script src="platform.js"></script>
 </body>
 </html>
